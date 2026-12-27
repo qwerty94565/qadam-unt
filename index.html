@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Qadam — ҰБТ оқу платформасы</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5fa;color:#1c2941;font-family:Segoe UI,Arial,sans-serif}button,input,select{font:inherit}button,a,select{cursor:pointer}button{border:0}a{color:#5236bd}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #9c89f2;outline-offset:2px}.layout{display:flex;min-height:100vh}.side{width:235px;background:#fff;border-right:1px solid #e0e4ef;padding:24px 15px;position:sticky;top:0;height:100vh;overflow:auto;flex-shrink:0}.brand{font-size:27px;font-weight:800;letter-spacing:-1px;display:flex;align-items:center;gap:10px;padding:0 8px 28px}.logo{width:39px;height:39px;background:#6045d5;color:white;border-radius:13px;display:grid;place-items:center}.nav{display:grid;gap:4px}.nav button{background:transparent;text-align:left;color:#506078;padding:11px;border-radius:10px;font-weight:600;display:flex;gap:11px;align-items:center}.nav button.active{background:#ece8ff;color:#5035bc}.nav i{font-style:normal;width:21px;text-align:center;font-size:19px}.main{flex:1;min-width:0;max-width:1500px;padding:24px 4% 55px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:21px}.eyebrow{font-size:12px;font-weight:700;letter-spacing:1.5px;color:#65718a;text-transform:uppercase}.toolbar,.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.hero{background:linear-gradient(115deg,#30206d,#6045d5 70%,#8067ef);color:white;border-radius:23px;padding:30px;position:relative;overflow:hidden}.hero:after{content:'∑';position:absolute;right:5%;top:-55px;font:220px Georgia;color:#ffffff18;pointer-events:none}.tag,.pill{display:inline-block;border-radius:22px;padding:5px 11px;font-size:12px;font-weight:650}.tag{border:1px solid #ffffff44;background:#ffffff18}.pill{background:#eeeaff;color:#5138b7}.pill.B{background:#def3e8;color:#17684e}.pill.C{background:#ffecd4;color:#8f510e}.hero h1{font-size:clamp(29px,4vw,47px);letter-spacing:-1.5px;margin:12px 0 8px}.hero p{color:#e5dfff;line-height:1.5;max-width:650px;margin:0 0 17px}.primary,.soft{border-radius:10px;padding:10px 15px;font-weight:650}.primary{background:#5940ca;color:white}.hero .primary{background:white;color:#5037bd}.soft{background:#eeeafa;color:#5038b5}.stats,.subject-grid,.feature-grid{display:grid;gap:13px}.stats{grid-template-columns:repeat(4,1fr);margin:17px 0 25px}.stat,.box,.card{background:white;border:1px solid #dfe4ef;border-radius:17px;padding:18px}.stat b{display:block;font-size:27px;color:#4934b2}.sub{font-size:13px;color:#65728a;line-height:1.55}.subject-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.subject-card{display:flex;flex-direction:column;gap:9px}.subject-card h3,.card h3{margin:3px 0;line-height:1.4}.icon{width:45px;height:45px;border-radius:13px;display:grid;place-items:center;background:#eae5ff;color:#543ac3;font-size:24px}.subject-card .actions{margin-top:auto}.section-title{margin:24px 0 13px;letter-spacing:-.7px}.workspace{display:grid;grid-template-columns:215px minmax(0,1fr);gap:17px;align-items:start}.sidebar{position:sticky;top:14px;max-height:90vh;overflow:auto}.topic{display:block;width:100%;text-align:left;background:transparent;color:#4c5a72;border-radius:9px;padding:9px;font-size:14px}.topic.active{background:#ece8ff;color:#5035bc;font-weight:700}.card{margin:10px 0}.meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12px;color:#65728a}.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:12px 0}.choice{background:#f7f8fc;border:1px solid #dfe4ef;border-radius:10px;padding:10px;text-align:left;color:#24314b}.choice.correct{background:#dff5e8;border-color:#42a46b}.choice.wrong{background:#ffe3e4;border-color:#d96c70}.solution,.formula,.notice{background:#f1edff;border-radius:11px;padding:13px;margin-top:12px;line-height:1.6}.notice{font-size:13px;color:#514580}.formula{font-size:18px;color:#4631a2}.toolbar input,.toolbar select,.field{background:white;border:1px solid #d8deeb;border-radius:10px;padding:10px 12px;color:#24314b}.toolbar{margin:13px 0}.toolbar input{flex:1;min-width:140px}.pages{display:flex;justify-content:space-between;align-items:center;margin:15px 0}.hidden{display:none!important}.bar{height:7px;background:#e8e3fa;border-radius:9px;overflow:hidden;margin:9px 0}.bar div{height:100%;background:#6045d5}.field-label{display:block;font-weight:600;margin:12px 0 5px}.flash{min-height:210px;display:grid;place-items:center;text-align:center;font-size:22px}.timer{font-variant-numeric:tabular-nums;color:#543ac3;font-size:22px;font-weight:750}.badge-earned{border-color:#a494ed;background:#f7f4ff}.footer{margin-top:30px;color:#718098;font-size:12px}.box h2,.content h2{margin:0 0 6px;letter-spacing:-.7px}button:disabled{opacity:.5;cursor:default}
+@media(max-width:1050px){.side{width:185px}.main{padding:20px}.subject-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.workspace{grid-template-columns:180px minmax(0,1fr)}}@media(max-width:740px){.layout{display:block}.side{position:static;width:100%;height:auto;padding:12px;border-right:0;border-bottom:1px solid #dfe4ef}.brand{padding:0 0 10px;font-size:22px}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;padding:8px;font-size:13px}.nav i{font-size:15px;width:15px}.main{padding:14px}.workspace{grid-template-columns:1fr}.sidebar{position:static;max-height:none}.topics{display:flex;overflow:auto}.topic{white-space:nowrap;width:auto}.stats{gap:5px}.stat{padding:9px}.stat b{font-size:20px}.stat .sub{font-size:10px}.choices,.feature-grid{grid-template-columns:1fr}.subject-grid{gap:8px}.subject-card{padding:12px}.hero{padding:21px}.hero:after{display:none}.top{flex-wrap:wrap}}
+</style><style id="qadam-design">
+:root{--paper:#f5f5ef;--ink:#203337;--muted:#657675;--line:#dce3db;--surface:#fffefa;--teal:#087968;--deep:#123f3e;--lime:#d6f477;--soft:#e5f2e8;--shadow:0 5px 18px rgba(32,56,45,.045)}
+body{background:var(--paper);color:var(--ink);font-family:"Segoe UI",Arial,sans-serif}
+.layout{background:var(--paper)}.side{width:245px;background:#fffefa;border-right:1px solid var(--line);padding:25px 16px}
+.brand{padding:0 9px 30px;color:#163f3d;font-size:30px;letter-spacing:-1.6px;gap:12px}
+.logo{width:43px;height:43px;border-radius:15px;background:#126d61;color:#e3ff9a;box-shadow:inset 0 0 0 1px #ffffff24;font-size:27px}
+.nav{gap:3px}.nav button{position:relative;padding:11px 12px;border-radius:11px;color:#526561;font-weight:600;gap:12px;transition:background .16s,color .16s}
+.nav button:hover,.topic:hover{background:#edf4e9;color:#14584d}
+.nav button.active{background:#dceee1;color:#14584d;font-weight:750}.nav button.active:before{content:"";position:absolute;left:0;top:9px;bottom:9px;width:3px;border-radius:3px;background:#168570}
+.nav i{width:23px;color:inherit;font-size:19px}.main{padding:26px clamp(20px,3.4vw,56px) 55px;max-width:1550px}
+.top{margin-bottom:25px;padding-bottom:16px;border-bottom:1px solid var(--line)}.eyebrow{color:#526863;font-size:11px;letter-spacing:1.6px}
+.field,.toolbar input,.toolbar select{border:1px solid #cfdcd2;background:var(--surface);color:var(--ink);border-radius:11px}
+.primary{background:var(--teal);color:white;border-radius:11px;box-shadow:0 2px 4px #17493a17}.primary:hover{background:#086958}
+.soft{background:#e5f0e6;color:#195c4f;border:1px solid #d3e5d7;border-radius:10px}.soft:hover{background:#d5eadb}
+.hero{min-height:258px;padding:31px clamp(24px,3vw,43px);border:1px solid #225c51;border-radius:25px;color:#fffdf1;background-color:#174c44;background-image:linear-gradient(112deg,#123c39 0%,#165e50 65%,#267561 100%);box-shadow:0 9px 25px #1d57411a}
+.hero:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.1;background-image:linear-gradient(#e1f8bf 1px,transparent 1px),linear-gradient(90deg,#e1f8bf 1px,transparent 1px);background-size:32px 32px;mask-image:linear-gradient(90deg,transparent 30%,black)}
+.hero:after{content:"";position:absolute;top:0;right:1%;height:100%;width:39%;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20440%20300%22%20fill%3D%22none%22%3E%0A%3Cdefs%3E%3ClinearGradient%20id%3D%22paper%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23fffef0%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23d5eadb%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22cover%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23d4f785%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%238fcf76%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%3Cg%20opacity%3D%22.35%22%20stroke%3D%22%23a8e6c1%22%3E%3Ccircle%20cx%3D%22231%22%20cy%3D%22149%22%20r%3D%22119%22%2F%3E%3Ccircle%20cx%3D%22231%22%20cy%3D%22149%22%20r%3D%2290%22%20stroke-dasharray%3D%223%206%22%2F%3E%3Cpath%20d%3D%22M55%20149H410M231%2015V285%22%20stroke-dasharray%3D%223%207%22%2F%3E%3C%2Fg%3E%0A%3Cg%20transform%3D%22translate(44%2021)%22%3E%3Cpath%20d%3D%22M37%20198%20225%20232%20327%20186%20140%20154Z%22%20fill%3D%22%23102f36%22%20opacity%3D%22.45%22%20transform%3D%22translate(5%2010)%22%2F%3E%0A%3Cpath%20d%3D%22M36%20182%20224%20216%20326%20170%20138%20138Z%22%20fill%3D%22%237ac9ac%22%20stroke%3D%22%23153e3d%22%20stroke-width%3D%222%22%2F%3E%0A%3Cpath%20d%3D%22M36%20182v17l188%2034v-17Z%22%20fill%3D%22%23286d69%22%2F%3E%3Cpath%20d%3D%22M224%20216v17l102-46v-17Z%22%20fill%3D%22%23b7d4c1%22%2F%3E%3Cpath%20d%3D%22m229%20222%2090-40m-90%2045%2090-40%22%20stroke%3D%22%23739c89%22%2F%3E%0A%3Cpath%20d%3D%22M48%20156%20222%20188%20312%20148%20138%20117Z%22%20fill%3D%22%23edaa75%22%20stroke%3D%22%23214543%22%20stroke-width%3D%222%22%2F%3E%0A%3Cpath%20d%3D%22M48%20156v15l174%2032v-15Z%22%20fill%3D%22%23b7674f%22%2F%3E%3Cpath%20d%3D%22M222%20188v15l90-40v-15Z%22%20fill%3D%22%23f6dfbd%22%2F%3E%3Cpath%20d%3D%22m229%20195%2077-35m-77%2040%2077-35%22%20stroke%3D%22%23c4a991%22%2F%3E%0A%3Cpath%20d%3D%22M60%20128%20222%20158%20304%20122%20143%2093Z%22%20fill%3D%22url(%23cover)%22%20stroke%3D%22%23244d42%22%20stroke-width%3D%222%22%2F%3E%0A%3Cpath%20d%3D%22M60%20128v15l162%2030v-15Z%22%20fill%3D%22%2353966e%22%2F%3E%3Cpath%20d%3D%22M222%20158v15l82-36v-15Z%22%20fill%3D%22%23f4edcf%22%2F%3E%3Cpath%20d%3D%22m229%20163%2068-30m-68%2035%2068-30%22%20stroke%3D%22%23c8bfa2%22%2F%3E%0A%3Cpath%20d%3D%22M92%20112%20193%20131%20280%2092%20178%2073Z%22%20fill%3D%22%23133d3d%22%20opacity%3D%22.35%22%20transform%3D%22translate(5%205)%22%2F%3E%0A%3Cpath%20d%3D%22M94%20102%20193%20120%20277%2082%20178%2064Z%22%20fill%3D%22url(%23paper)%22%20stroke%3D%22%2331564c%22%20stroke-width%3D%222%22%2F%3E%0A%3Cpath%20d%3D%22M94%20102v8l99%2018%2084-38v-8l-84%2038Z%22%20fill%3D%22%239fc5ad%22%2F%3E%0A%3Cpath%20d%3D%22m113%20101%2069%2013m-50-20%2069%2013m-49-22%2069%2013m-49-22%2069%2013%22%20stroke%3D%22%2388ad99%22%20stroke-width%3D%221.5%22%2F%3E%0A%3Cpath%20d%3D%22m154%20109%2035-40%22%20stroke%3D%22%23efae75%22%20stroke-width%3D%227%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22m151%20112%204-9%205%205Z%22%20fill%3D%22%2331564c%22%2F%3E%0A%3C%2Fg%3E%0A%3Cg%20stroke%3D%22%23dbf58d%22%20stroke-linecap%3D%22round%22%20stroke-width%3D%222.5%22%3E%3Cpath%20d%3D%22M348%2035v22m-11-11h22M74%2077v14m-7-7h14%22%2F%3E%3C%2Fg%3E%0A%3Cg%20fill%3D%22%23c6f195%22%3E%3Ccircle%20cx%3D%22375%22%20cy%3D%2296%22%20r%3D%224%22%2F%3E%3Ccircle%20cx%3D%2294%22%20cy%3D%22233%22%20r%3D%223%22%2F%3E%3C%2Fg%3E%0A%3Cpath%20d%3D%22m324%2072%2012-22%2012%2022Z%22%20stroke%3D%22%23d7f48c%22%20stroke-width%3D%222%22%20opacity%3D%22.8%22%2F%3E%0A%3C%2Fsvg%3E");background-repeat:no-repeat;background-size:contain;background-position:center;opacity:1;pointer-events:none;font:inherit;color:inherit}
+.hero .tag{background:#c8ef9622;border:1px solid #b9e79366;color:#e1f4b8;padding:6px 11px;position:relative;z-index:1;letter-spacing:.5px}
+.hero h1{position:relative;z-index:1;font-size:clamp(30px,3.8vw,58px);line-height:1.06;letter-spacing:-2px;max-width:66%;margin:15px 0 10px;font-weight:750}
+.hero p{position:relative;z-index:1;max-width:59%;color:#dfefe1;font-size:15px;line-height:1.55;margin:0 0 19px}
+.hero .primary{position:relative;z-index:1;background:var(--lime);color:#173f35;padding:12px 19px;box-shadow:0 3px 0 #98c64c;font-weight:750}
+.hero .primary:hover{background:#e2ff91}
+.stats{gap:12px;margin:19px 0 27px}.stat,.box,.card{background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:17px}
+.stat{position:relative;min-height:105px;padding:17px 18px;overflow:hidden}.stat b{font-size:30px;letter-spacing:-1.2px;line-height:1.15;color:#174c44;margin-bottom:4px}.stat .sub{color:var(--muted);font-size:13px}
+.stats .stat:after{content:"";width:5px;position:absolute;top:0;bottom:0;left:0;background:#87bda0}.stats .stat:nth-child(2):after{background:#e8aa71}.stats .stat:nth-child(3):after{background:#80a9c9}.stats .stat:nth-child(4):after{background:#b7a2d3}
+.sub,.meta,.footer{color:var(--muted)}.section-title,.content h2,.box h2{color:var(--ink);letter-spacing:-.8px}.section-title{font-size:27px;margin:27px 0 15px}
+.subject-grid{gap:15px}.subject-card{padding:19px;position:relative;overflow:hidden;gap:10px;min-height:180px;transition:transform .18s,box-shadow .18s,border-color .18s}
+.subject-card:hover{transform:translateY(-3px);border-color:#a7c9b4;box-shadow:0 10px 24px #244c3512}
+.subject-card .icon{width:45px;height:45px;background:#e1f1e4;color:#17634e;border-radius:14px;font-size:24px}
+.subject-card:nth-child(2) .icon{background:#dcecf6;color:#28647e}.subject-card:nth-child(3) .icon{background:#f8e9d6;color:#915523}.subject-card:nth-child(4) .icon{background:#e8efd4;color:#52692b}.subject-card:nth-child(5) .icon{background:#f5e3df;color:#944d46}.subject-card:nth-child(6) .icon{background:#dcece8;color:#266c61}
+.subject-card h3,.card h3{color:var(--ink);font-size:19px;letter-spacing:-.45px}.subject-card .bar,.bar{background:#e5ebe2;height:6px;border-radius:8px}.bar div{background:#1d8b73}.subject-card .actions{gap:6px}.subject-card .soft{font-size:13px;padding:8px 11px}
+.topic{color:#53665f;border-radius:9px}.topic.active{background:#dceee1;color:#14584d}.sidebar{border:1px solid var(--line);box-shadow:var(--shadow)}
+.pill{background:#e1f0e4;color:#245e49}.pill.B{background:#dcecf5;color:#245c77}.pill.C{background:#fae6cd;color:#8d4d1d}
+.solution,.notice,.formula{background:#e8f2e7;color:#274d3c}.formula{border-left:3px solid #4b9c79}.choice{background:#f8faf5;border-color:#dce5da;color:var(--ink)}.choice:hover{border-color:#67a78b}.choice.correct,.badge-earned{background:#dff1e1;border-color:#7db48c}.choice.wrong{background:#fbe5df;border-color:#d29583}
+a{color:#176c59}.timer{color:#176c59}.week-track{background:#e2ede1}.week-track div{background:#238770}.diagram-stage{background:#e9f1e7}.ex-table td,.ex-table th{border-color:#d3ded3}
+body.dark{--paper:#172623;--ink:#e1ede4;--muted:#a7b9ad;--line:#374c43;--surface:#21322d;--teal:#228d76;--soft:#324b3e;background:var(--paper);color:var(--ink)}
+body.dark .layout,body.dark .side,body.dark .box,body.dark .card,body.dark .stat{background:var(--surface);border-color:var(--line)}
+body.dark .brand,body.dark .stat b,body.dark .section-title,body.dark .content h2,body.dark .box h2,body.dark .subject-card h3,body.dark .card h3{color:var(--ink)}
+body.dark .nav button,body.dark .topic,body.dark .eyebrow,body.dark .sub,body.dark .meta,body.dark .footer{color:var(--muted)}
+body.dark .nav button.active,body.dark .topic.active,body.dark .soft,body.dark .solution,body.dark .notice,body.dark .formula{background:#30483b;color:#d4efda;border-color:#425d4b}
+body.dark .choice,body.dark .field,body.dark .toolbar input,body.dark .toolbar select{background:#293d33;color:var(--ink);border-color:#476052}
+body.dark .choice.correct{background:#24543d}body.dark .choice.wrong{background:#61343b}
+body.dark a,body.dark .timer{color:#b4e9bd}
+@media(min-width:1450px){.hero{min-height:285px}}
+@media(max-width:1050px){.side{width:190px;padding:20px 11px}.main{padding:20px}.hero h1{max-width:68%;font-size:clamp(30px,4vw,44px)}.hero p{max-width:65%}}
+@media(max-width:740px){.side{width:100%;height:auto;position:static;padding:12px 14px}.brand{font-size:23px;padding:0 0 10px}.logo{width:34px;height:34px;border-radius:11px;font-size:22px}.nav{display:flex;gap:4px;overflow-x:auto}.nav button{white-space:nowrap;padding:8px 10px;font-size:13px}.nav button.active:before{display:none}.main{padding:14px}.top{padding-bottom:10px;margin-bottom:14px}.hero{min-height:0;padding:22px}.hero h1,.hero p{max-width:100%}.hero:after{display:none}.stats{gap:6px;margin:12px 0 18px}.stat{min-height:70px;padding:10px}.stat b{font-size:21px}.stat .sub{font-size:10px}.subject-card{padding:12px;min-height:145px}.subject-card h3{font-size:16px}.subject-card .soft{font-size:11px;padding:6px 8px}.section-title{font-size:23px}}
+</style>
+
+</head><body>
+<div class="layout"><aside class="side"><div class="brand"><div class="logo">Q</div>Qadam</div><nav class="nav" id="nav"></nav></aside><main class="main"><header class="top"><span class="eyebrow" id="eyebrow">ҰБТ дайындық платформасы</span><div class="toolbar"><select id="language" aria-label="Language"><option value="0">Қазақша</option><option value="1">Русский</option><option value="2">English</option></select><button class="soft" id="profileButton">Жеке кабинет</button></div></header><div id="screen"></div><div class="footer">Qadam · <a href="https://testcenter.kz/?page_id=23376" target="_blank" rel="noopener">ҰТО</a></div></main></div>
+<script>
+
+const topics=[
+['Қатынас және пайыз','6','Пайыз бүтіннің жүзден бір бөлігін білдіреді. Қатынас екі шаманы салыстыруға мүмкіндік береді. Жеңілдікті бастапқы бағадан азайтамыз.','p% = p/100;  a·p/100;  a/b = c/d ⇒ ad = bc',[
+n=>{let a=100+10*n;return ['Бағасы '+a+' ₸ заттың 20%-ын табыңыз.',a/5,[a+' × 20/100 = '+a/5]]},
+n=>{let a=200+20*n;return ['Бағасы '+a+' ₸ затқа 15% жеңілдік берілді. Жаңа бағасын табыңыз.',a*.85,['Жеңілдік = '+a+' × 0,15 = '+a*.15+'.','Жаңа баға = '+a+' − '+a*.15+' = '+a*.85+'.']]},
+n=>{let a=1000+100*n;return ['Тауар бағасы '+a+' ₸ болды. Алдымен 20%-ға өсіп, кейін 25%-ға төмендеді. Соңғы бағасы қанша?',a*.9,['Өскен баға = '+a+' × 1,2 = '+a*1.2+'.','Соңғы баға = '+a*1.2+' × 0,75 = '+a*.9+'.']]}]],
+['Рационал сандар','6','Теріс сандар сан түзуінде нөлдің сол жағында орналасады. Бірдей таңбалы сандардың көбейтіндісі оң болады. Бөлшектерді қосқанда ортақ бөлімге келтіреміз.','a − b = a + (−b);  (a/b)·(c/d) = ac/bd',[
+n=>{let a=n+2;return ['Өрнектің мәнін табыңыз: −'+a+' + '+(a+7)+'.',7,['Таңбалары әртүрлі сандарды қосамыз.','−'+a+' + '+(a+7)+' = 7.']]},
+n=>{let a=n+2;return ['Есептеңіз: (−'+a+') · 4 − (−3).',-4*a+3,['Көбейтеміз: −'+a+' · 4 = '+(-4*a)+'.','Теріс санды азайту: '+(-4*a)+' + 3 = '+(-4*a+3)+'.']]},
+n=>{let a=n+2;return ['Өрнекті есептеңіз: (−'+a+' + 2) · (−3) − 2('+a+' − 1).',a-4,['Бірінші көбейтінді: (−'+a+' + 2) × (−3) = '+(3*a-6)+'.','Екінші көбейтінді: 2 × '+(a-1)+' = '+(2*a-2)+'.','Айырма = '+(3*a-6)+' − '+(2*a-2)+' = '+(a-4)+'.']]}]],
+['Дәрежелер','7–8','Негіздері бірдей дәрежелерді көбейткенде көрсеткіштер қосылады. Бөлгенде көрсеткіштер азайтылады. Теріс емес бүтін көрсеткіш көбейткіштер санын білдіреді.','aᵐ·aⁿ = aᵐ⁺ⁿ;  aᵐ/aⁿ = aᵐ⁻ⁿ (a ≠ 0);  (aᵐ)ⁿ = aᵐⁿ',[
+n=>{let a=n+2;return [''+a+'² мәнін табыңыз.',a*a,[a+'² = '+a+' × '+a+' = '+a*a+'.']]},
+n=>{let a=n+2;return [''+a+'³ / '+a+'² өрнегінің мәнін табыңыз.',a,['Бірдей негіздердің көрсеткіштерін азайтамыз.',a+'^(3−2) = '+a+'.']]},
+n=>{let a=n+2;return ['(('+a+'²)³ · '+a+'²) / '+a+'⁷ өрнегін ықшамдап есептеңіз.',a,['Дәрежені дәрежеге шығарамыз: '+a+'^(2×3) = '+a+'⁶.','Көрсеткіштер: 6 + 2 − 7 = 1.','Жауап = '+a+'.']]}]],
+['Квадрат түбір','8–9','√a — квадраты a-ға тең теріс емес сан. Нақты сандарда түбір астындағы өрнек теріс болмауы керек. √(a²) = |a|.','√(a²) = |a|;  √(ab) = √a·√b (a,b ≥ 0)',[
+n=>{let a=n+2;return ['√'+a*a+' мәнін табыңыз.',a,[a+'² = '+a*a+', сондықтан √'+a*a+' = '+a+'.']]},
+n=>{let a=n+2;return ['√'+(4*a*a)+' + √'+(9*a*a)+' мәнін табыңыз.',5*a,['Түбірлер: '+2*a+' және '+3*a+'.','Қосынды = '+(2*a)+' + '+(3*a)+' = '+5*a+'.']]},
+n=>{let a=n+2;return ['√(16x²) − √(9x²) өрнегінің мәнін x = −'+a+' болғанда табыңыз.',a,['|x| = '+a+'.','√(16x²) = 4|x|, √(9x²) = 3|x|.','Айырма = 4 × '+a+' − 3 × '+a+' = '+a+'.']]}]],
+['Көпмүшелер','7–9','Ұқсас мүшелердің әріптік бөліктері бірдей. Оларды жинақтау үшін коэффициенттерін қосамыз. Көбейткіштерге жіктеу теңдеулерді шешуге көмектеседі.','(a+b)² = a²+2ab+b²;  (a−b)(a+b) = a²−b²',[
+n=>{let a=n+2;return ['x = 2 болса, '+a+'x + 3x мәнін табыңыз.',2*(a+3),['Ұқсас мүшелер: ('+a+' + 3)x.','x = 2 қоямыз: '+(a+3)+' × 2 = '+2*(a+3)+'.']]},
+n=>{let a=n+2;return ['(x + '+a+')² өрнегіндегі x коэффициентін табыңыз.',2*a,['Формула: (x+a)² = x²+2ax+a².','x коэффициенті = 2 × '+a+' = '+2*a+'.']]},
+n=>{let a=n+2;return ['x = '+a+' болғанда (x + 3)² − (x − 3)² мәнін табыңыз.',12*a,['Квадраттарды ашамыз: x²+6x+9 − (x²−6x+9).','Ықшамдаймыз: 12x.','12 × '+a+' = '+12*a+'.']]}]],
+['Сызықтық теңдеу','6–7','Теңдіктің екі жағына бірдей сан қосуға немесе нөлден өзге санға бөлуге болады. Мақсат — белгісізді жеке қалдыру.','ax+b=c ⇒ x=(c−b)/a, a ≠ 0',[
+n=>{let a=n+2;return ['3x + 5 = '+(3*a+5)+' теңдеуін шешіңіз.',a,['3x = '+(3*a+5)+' − 5 = '+3*a+'.','x = '+3*a+' / 3 = '+a+'.']]},
+n=>{let a=n+2;return ['5(x − 2) = 2x + '+(3*a-10)+' теңдеуін шешіңіз.',a,['Жақшаны ашамыз: 5x − 10 = 2x + '+(3*a-10)+'.','3x = '+3*a+'.','x = '+a+'.']]},
+n=>{let a=n+2;return ['(3x − 6)/2 − (x + 2)/3 = '+((7*a-22)/6)+' теңдеуін шешіңіз.',a,['Екі жағын 6-ға көбейтеміз.','3(3x−6) − 2(x+2) = '+(7*a-22)+'.','7x − 22 = '+(7*a-22)+', сондықтан x = '+a+'.']]}]],
+['Квадрат теңдеу','8–9','Квадрат теңдеудің ең үлкен дәрежесі екіге тең. Дискриминант түбірлер санын анықтайды. Виет теоремасы түбірлер қосындысы мен көбейтіндісін байланыстырады.','D=b²−4ac;  x=(-b±√D)/(2a);  x₁+x₂=−b/a',[
+n=>{let a=n+2;return ['x² − '+(a+1)+'x + '+a+' = 0 теңдеуінің кіші түбірін табыңыз.',1,['Көбейткіштерге жіктейміз: (x−1)(x−'+a+') = 0.','Түбірлер 1 және '+a+'. Кішісі 1.']]},
+n=>{let a=n+2;return ['x² − '+(2*a+1)+'x + '+(a*(a+1))+' = 0 теңдеуінің үлкен түбірін табыңыз.',a+1,['(x−'+a+')(x−'+(a+1)+') = 0.','Түбірлер: '+a+' және '+(a+1)+'.','Үлкен түбір = '+(a+1)+'.']]},
+n=>{let a=n+2;return ['2x² − '+(6*a)+'x + '+(4*a*a)+' = 0 теңдеуінің түбірлерінің квадраттарының қосындысын табыңыз.',5*a*a,['2-ге бөлеміз: x² − '+3*a+'x + '+2*a*a+' = 0.','Жіктейміз: (x−'+a+')(x−'+2*a+') = 0.','Квадраттар қосындысы = '+a+'² + '+2*a+'² = '+5*a*a+'.']]}]],
+['Теңдеулер жүйесі','7–9','Жүйедегі барлық теңдеулер бір уақытта орындалуы керек. Айнымалыны жою үшін теңдеулерді қосуға немесе алмастыру тәсілін қолдануға болады.','ax+by=c;  dx+ey=f',[
+n=>{let a=n+2;return ['x+y='+ (a+3)+', x−y='+ (a-3)+'. x мәнін табыңыз.',a,['Теңдеулерді қосамыз: 2x = '+2*a+'.','x = '+a+'.']]},
+n=>{let a=n+2;return ['2x+y='+ (2*a+3)+', x−y='+ (a-3)+'. y мәнін табыңыз.',3,['Теңдеулерді қосамыз: 3x = '+3*a+'.','x = '+a+'.','y = '+(2*a+3)+' − 2 × '+a+' = 3.']]},
+n=>{let a=n+2;return ['x+y='+ (2*a+1)+', x²−y²='+ (2*a+1)+'. x мәнін табыңыз.',a+1,['x²−y² = (x−y)(x+y).','x−y = '+(2*a+1)+' / '+(2*a+1)+' = 1.','Екі теңдеуді қосамыз: 2x = '+(2*a+2)+', x = '+(a+1)+'.']]}]],
+['Теңсіздіктер','8–10','Теңсіздікті теріс санға көбейткенде немесе бөлгенде белгі бағыты өзгереді. Квадрат теңсіздіктерде түбірлер сан түзуін аралықтарға бөледі.','a>0 ⇒ (x−r)(x−s) ≤ 0 үшін r≤x≤s (r≤s)',[
+n=>{let a=n+2;return ['2x + 3 ≤ '+(2*a+3)+' теңсіздігінің ең үлкен бүтін шешімін табыңыз.',a,['2x ≤ '+2*a+'.','x ≤ '+a+', ең үлкен бүтін шешім — '+a+'.']]},
+n=>{let a=n+2;return ['(x − '+a+')(x − '+(a+4)+') ≤ 0 теңсіздігінің бүтін шешімдері нешеу?',5,['Түбірлер: '+a+' және '+(a+4)+'.','Шешім аралығы: ['+a+'; '+(a+4)+'].','Бүтін сандар саны = '+(a+4)+' − '+a+' + 1 = 5.']]},
+n=>{let a=n+2;return ['(x−'+a+')(x−'+(a+6)+') < 0 және x ≥ '+(a+2)+' шарттарын қанағаттандыратын бүтін сандар санын табыңыз.',4,['Бірінші шарт: '+a+' < x < '+(a+6)+'.','Екінші шартпен қиылысуы: '+(a+2)+' ≤ x < '+(a+6)+'.','Бүтін шешімдер саны = 4.']]}]],
+['Бөлшек-рационал теңдеу','8–10','Бөлшек нөлге тең болуы үшін алымы нөл, бөлімі нөлден өзгеше болуы керек. Шешімді анықталу облысында тексеріңіз.','A(x)/B(x)=0 ⇔ A(x)=0, B(x)≠0',[
+n=>{let a=n+2;return ['(x − '+a+')/(x + 1) = 0 теңдеуін шешіңіз.',a,['Алым нөл: x − '+a+' = 0.','x = '+a+'; бөлім нөл емес.']]},
+n=>{let a=n+2;return ['(x + 2)/(x − 1) = '+(a+2)+'/'+(a-1)+' теңдеуінің шешімін табыңыз.',a,['МОД: x ≠ 1.','Айқыш көбейтеміз: '+(a-1)+'(x+2) = '+(a+2)+'(x−1).','Теңдеуді шешсек x = '+a+'.']]},
+n=>{let a=n+2;return ['1/(x−'+a+') + 1/(x+'+a+') = 0 теңдеуін шешіңіз.',0,['МОД: x ≠ ±'+a+'.','Ортақ бөлімге келтіргенде алым: (x+'+a+')+(x−'+a+') = 2x.','2x = 0 ⇒ x = 0. Ол МОД-қа кіреді.']]}]],
+['Функциялар','7–10','Функция әрбір аргументке бір мән сәйкестендіреді. Мәнін табу үшін аргументті формулаға қоямыз. Квадрат функцияның төбесі экстремумды береді.','f(x)=ax+b;  x₀=−b/(2a) for ax²+bx+c',[
+n=>{let a=n+2;return ['f(x)=2x+'+a+' болса, f(3) табыңыз.',a+6,['x орнына 3 қоямыз.','f(3) = 2 × 3 + '+a+' = '+(a+6)+'.']]},
+n=>{let a=n+2;return ['f(x)=x²−'+(2*a)+'x+'+(a*a+4)+' функциясының ең кіші мәнін табыңыз.',4,['Толық квадратты бөлеміз: f(x) = (x−'+a+')² + 4.','Квадраттың ең кіші мәні 0.','Ең кіші мән = 4.']]},
+n=>{let a=n+2;return ['f(x)=2x+'+a+', g(x)=x². f(g(2)) мәнін табыңыз.',a+8,['g(2) = 2² = 4.','f(4) = 2 × 4 + '+a+' = '+(a+8)+'.']]}]],
+['Арифметикалық прогрессия','9–11','Арифметикалық прогрессияда көршілес мүшелердің айырмасы тұрақты. n-ші мүшені және алғашқы n мүшенің қосындысын формуламен табамыз.','aₙ=a₁+(n−1)d;  Sₙ=n(a₁+aₙ)/2',[
+n=>{let a=n+2;return ['a₁='+a+', d=3. a₅ мәнін табыңыз.',a+12,['a₅ = a₁ + 4d.','a₅ = '+a+' + 4 × 3 = '+(a+12)+'.']]},
+n=>{let a=n+2;return ['a₁='+a+', d=2. S₁₀ қосындысын табыңыз.',10*a+90,['a₁₀ = '+a+' + 9 × 2 = '+(a+18)+'.','S₁₀ = 10 × ('+a+' + '+(a+18)+')/2 = '+(10*a+90)+'.']]},
+n=>{let a=n+2;return ['a₃='+ (a+6)+', a₇='+ (a+18)+'. S₁₀ мәнін табыңыз.',10*a+135,['d = ('+(a+18)+' − '+(a+6)+') / 4 = 3.','a₁ = '+a+', a₁₀ = '+(a+27)+'.','S₁₀ = 10 × ('+a+' + '+(a+27)+') / 2 = '+(10*a+135)+'.']]}]],
+['Геометриялық прогрессия','9–11','Геометриялық прогрессияда әрбір келесі мүше алдыңғы мүшені тұрақты q санына көбейту арқылы табылады. Қосынды үшін q ≠ 1 шарты ескеріледі.','bₙ=b₁qⁿ⁻¹;  Sₙ=b₁(qⁿ−1)/(q−1)',[
+n=>{let a=n+2;return ['b₁='+a+', q=2. b₄ мәнін табыңыз.',8*a,['b₄ = '+a+' × 2³ = '+8*a+'.']]},
+n=>{let a=n+2;return ['b₁='+a+', q=3. S₄ мәнін табыңыз.',40*a,['S₄ = '+a+' × (3⁴−1)/(3−1).','S₄ = '+a+' × 40 = '+40*a+'.']]},
+n=>{let a=n+2;return ['b₂='+2*a+', b₄='+8*a+', q>0. S₅ мәнін табыңыз.',31*a,['q² = '+8*a+' / '+2*a+' = 4, q = 2.','b₁ = '+a+'.','S₅ = '+a+' × (2⁵−1)/(2−1) = '+31*a+'.']]}]],
+['Көрсеткіштік теңдеулер','10–11','Негізі оң және бірге тең емес көрсеткіштік функция бірмәнді. Негіздер бірдей болса, көрсеткіштерді теңестіреміз.','aˣ=aʸ ⇒ x=y (a>0, a≠1);  aᵐaⁿ=aᵐ⁺ⁿ',[
+n=>{let a=n+2;return ['2^(x + 1) = 2^'+(a+1)+' теңдеуін шешіңіз.',a,['Негіздер бірдей: x + 1 = '+(a+1)+'.','x = '+a+'.']]},
+n=>{let a=n+2;return ['3^(2x − 1) = 3^'+(2*a-1)+' теңдеуін шешіңіз.',a,['2x − 1 = '+(2*a-1)+'.','2x = '+2*a+', x = '+a+'.']]},
+n=>{let a=n+2;return ['2^(x − '+a+') + 2^(x − '+(a+1)+') = 3 теңдеуін шешіңіз.',a+1,['2^(x−'+(a+1)+') = t деп аламыз.','2t + t = 3 ⇒ t = 1.','x − '+(a+1)+' = 0 ⇒ x = '+(a+1)+'.']]}]],
+['Логарифмдер','10–11','Логарифм дәрежеге кері амал. Аргумент оң, негіз оң және бірге тең емес болуы керек. Көбейтінді логарифмі қосындыға жіктеледі.','logₐ b=c ⇔ aᶜ=b;  logₐ(uv)=logₐu+logₐv',[
+n=>{let a=n+1;return ['log₂(2^'+a+') мәнін табыңыз.',a,['log₂(2^n) = n қасиетін қолданамыз.','Жауап = '+a+'.']]},
+n=>{let a=n+2;return ['log₃(x − '+a+') = 2 теңдеуін шешіңіз.',a+9,['x − '+a+' = 3² = 9.','x = '+(a+9)+', аргумент оң.']]},
+n=>{let a=n+2;return ['log₃(x − '+a+') + log₃(x + '+a+') = log₃('+3*a*a+') теңдеуінің жарамды түбірін табыңыз.',2*a,['МОД: x > '+a+'.','Логарифмдерді қосамыз: (x−'+a+')(x+'+a+') = '+3*a*a+'.','x² − '+a*a+' = '+3*a*a+', x² = '+4*a*a+'.','МОД бойынша x = '+2*a+'.']]}]],
+
+['Тригонометриялық мәндер','9–10','Бірлік шеңберде cos α — абсцисса, sin α — ордината. Негізгі тепе-теңдік: sin²α + cos²α = 1. Таңба бұрыштың ширегіне тәуелді.','sin²α+cos²α=1;  tan α=sin α/cos α',[
+n=>{let a=n+1;return ['x = '+a+' sin 30° болса, x мәнін табыңыз.',a/2,['sin 30° = 1/2.','x = '+a+' / 2 = '+a/2+'.']]},
+n=>{let a=n+1;return ['sin α = 3/5, α I ширекте. '+a+' cos α мәнін табыңыз.',a*4/5,['cos α = √(1−9/25) = 4/5.','Нәтиже = '+a+' × 4/5 = '+a*4/5+'.']]},
+n=>{let a=n+1;return ['tan α = 2, α I ширекте. '+a+' sin(2α) мәнін табыңыз.',a*4/5,['sin(2α) = 2 tan α / (1+tan²α).','sin(2α) = 4/5.','Нәтиже = '+a+' × 4/5 = '+a*4/5+'.']]}]],
+['Тригонометриялық теңдеулер','10–11','Тригонометриялық теңдеулерде периодтылықты ескереміз. Бұрышты градуспен не радианмен бірізді жазу керек.','sin x=0 ⇒ x=πk;  cos x=1 ⇒ x=2πk, k∈Z',[
+n=>{let a=n+1;return [a+' sin x = 0 теңдеуінің [0; π] аралығындағы түбірлер саны қанша?',2,['sin x = 0 ⇒ x = πk.','Аралықтағы түбірлер: 0 және π.','Түбірлер саны = 2.']]},
+n=>{let a=n+1;return [a+' cos x = '+a+' теңдеуінің [0; 4π] аралығындағы түбірлер санын табыңыз.',3,['cos x = 1 ⇒ x = 2πk.','Түбірлер: 0, 2π, 4π.','Барлығы 3.']]},
+n=>{let a=n+1;return [a+' sin²x − '+a+' sin x = 0 теңдеуінің [0; 2π) аралығындағы түбірлер санын табыңыз.',3,['Ортақ көбейткішті шығарамыз: sin x(sin x−1)=0.','sin x=0 ⇒ x=0, π. sin x=1 ⇒ x=π/2.','Барлығы 3 түбір.']]}]],
+['Туынды','10–11','Туынды функцияның өзгеру жылдамдығын көрсетеді. Туынды нүктедегі жанаманың көлбеулігін береді. Көпмүшені мүшелеп дифференциалдаймыз.','(xⁿ)′=n·xⁿ⁻¹;  (u+v)′=u′+v′',[
+n=>{let a=n+1;return ['f(x)='+a+'x². f′(1) мәнін табыңыз.',2*a,['f′(x) = '+2*a+'x.','f′(1) = '+2*a+'.']]},
+n=>{let a=n+1;return ['f(x)=x³ + '+a+'x. f′(2) мәнін табыңыз.',12+a,['f′(x) = 3x² + '+a+'.','f′(2) = 3 × 4 + '+a+' = '+(12+a)+'.']]},
+n=>{let a=n+1;return ['f(x)=x³ − '+3*a+'x² + '+(3*a*a)+'x. f функциясының x='+a+' нүктесіндегі туындысын табыңыз.',0,['f′(x) = 3x² − '+6*a+'x + '+3*a*a+'.','Бұл 3(x−'+a+')² өрнегіне тең.','x='+a+' болса, f′(x)=0.']]}]],
+['Интеграл','10–11','Анықталған интеграл алғашқы функцияның шеткі мәндерінің айырмасына тең. График осьтен жоғары болса, интеграл ауданға тең.','∫xⁿ dx=xⁿ⁺¹/(n+1)+C (n≠−1);  ∫ₐᵇ f(x)dx=F(b)−F(a)',[
+n=>{let a=n+1;return ['∫₀¹ '+a+' dx мәнін табыңыз.',a,['Алғашқы функция F(x) = '+a+'x.','F(1)−F(0) = '+a+'.']]},
+n=>{let a=n+1;return ['∫₀² '+a+'x dx мәнін табыңыз.',2*a,['F(x) = '+a+'x²/2.','F(2)−F(0) = '+a+' × 4/2 = '+2*a+'.']]},
+n=>{let a=n+1;return ['y='+a+'x және y='+2*a+' түзулері мен x=0 арасында шектелген фигураның ауданын табыңыз.',a,['Қиылысу: '+a+'x = '+2*a+', x=2.','S = ∫₀² ('+2*a+' − '+a+'x) dx.','S = [ '+2*a+'x − '+a+'x²/2 ]₀² = '+a+'.']]}]],
+['Үшбұрыштар','7–9','Үшбұрыш бұрыштарының қосындысы 180°. Тікбұрышты үшбұрышта Пифагор теоремасын қолданамыз. Ұқсас үшбұрыштардың сәйкес қабырғалары пропорционал.','c²=a²+b²;  S=ah/2;  S=ab sin C/2',[
+n=>{let a=n+1;return ['Үшбұрыштың екі бұрышы '+(30+a)+'° және 60°. Үшінші бұрышты табыңыз.',90-a,['Үш бұрыштың қосындысы 180°.','180° − '+(30+a)+'° − 60° = '+(90-a)+'°.']]},
+n=>{let a=n+1;return ['Тікбұрышты үшбұрыш катеттері '+3*a+' см және '+4*a+' см. Гипотенузасын табыңыз.',5*a,['c² = ('+3*a+')² + ('+4*a+')² = '+25*a*a+'.','c = '+5*a+' см.'],' см']},
+n=>{let a=n+1;return ['Тікбұрышты үшбұрыштың гипотенузасы '+10*a+' см, бір катеті '+6*a+' см. Екінші катетке түсірілген проекцияны емес, сол катеттің гипотенузадағы проекциясын табыңыз.',3.6*a,['Катет проекциясы p=a²/c.','p = ('+6*a+')² / '+10*a+' = '+3.6*a+' см.'],' см']}]],
+['Шеңбер және дөңгелек','8–11','Шеңбер ұзындығы радиус арқылы табылады. Дөңгелек ауданы радиустың квадратына пропорционал. Есепте π дәл мәнін сақтауға болады.','L=2πr;  S=πr²;  d=2r',[
+n=>{let a=n+1;return ['Радиусы '+a+' см дөңгелектің S/π қатынасын табыңыз.',a*a,['S = πr².','S/π = '+a+'² = '+a*a+'.']]},
+n=>{let a=n+1;return ['Шеңбер ұзындығы '+(6*a)+'π см. Радиусын табыңыз.',3*a,['L = 2πr.','r = '+6*a+'π / (2π) = '+3*a+' см.'],' см']},
+n=>{let a=n+1;return ['Сақинаның сыртқы радиусы '+3*a+' см, ішкі радиусы '+a+' см. Ауданды π-ге бөлгенде не шығады?',8*a*a,['S = π(R²−r²).','S/π = ('+3*a+')² − '+a+'² = '+8*a*a+'.']]}]],
+['Координаталар және векторлар','8–11','Екі нүктенің арақашықтығы координаталар айырмалары арқылы табылады. Вектордың скаляр көбейтіндісі сәйкес координаталар көбейтінділерінің қосындысына тең.','AB=√((x₂−x₁)²+(y₂−y₁)²);  a·b=a₁b₁+a₂b₂',[
+n=>{let a=n+1;return ['A('+a+'; 0), B('+a+'; 4). AB ұзындығын табыңыз.',4,['x айырмасы 0, y айырмасы 4.','AB = √(0²+4²) = 4.']]},
+n=>{let a=n+1;return ['a=('+a+'; 2), b=(3; '+a+'). a·b скаляр көбейтіндісін табыңыз.',5*a,['a·b = '+a+' × 3 + 2 × '+a+'.','Нәтиже = '+5*a+'.']]},
+n=>{let a=n+1;return ['A(0; 0), B('+3*a+'; '+4*a+'), C('+6*a+'; 0). ABC үшбұрышының периметрін табыңыз.',16*a,['AB = BC = √('+3*a+'² + '+4*a+'²) = '+5*a+'.','AC = '+6*a+'.','P = '+5*a+' + '+5*a+' + '+6*a+' = '+16*a+'.']]}]],
+['Кеңістіктегі геометрия','10–11','Призманың көлемі табан ауданы мен биіктіктің көбейтіндісіне тең. Пирамиданың көлемі сондай табаны мен биіктігі бар призманың үштен біріне тең.','Vпризма=Sтаб·h;  Vпирамида=Sтаб·h/3;  Vцилиндр=πr²h',[
+n=>{let a=n+1;return ['Қыры '+a+' см кубтың көлемін табыңыз.',a**3,['V = a³.','V = '+a+'³ = '+a**3+' см³.'],' см³']},
+n=>{let a=n+1;return ['Тікбұрышты параллелепипед өлшемдері '+a+', 2 және 3 см. Көлемін табыңыз.',6*a,['V = a·b·c.','V = '+a+' × 2 × 3 = '+6*a+' см³.'],' см³']},
+n=>{let a=n+1;return ['Пирамиданың табаны '+6*a+' см², биіктігі 5 см. Көлемін табыңыз.',10*a,['V = S·h/3.','V = '+6*a+' × 5 / 3 = '+10*a+' см³.'],' см³']}]],
+['Ықтималдық','9–11','Тең мүмкіндікті нәтижелерде ықтималдық қолайлы нәтижелер санының барлық нәтижелер санына қатынасына тең. Тәуелсіз оқиғалардың бірге орындалу ықтималдықтары көбейтіледі.','P(A)=m/n;  P(A̅)=1−P(A);  P(A∩B)=P(A)P(B) (тәуелсіз)',[
+n=>{let a=n+1;return ['Қорапта '+a+' қызыл және '+a+' көк шар бар. Бір шардың қызыл болу ықтималдығы неге тең?',0.5,['Барлығы '+2*a+' шар.','P = '+a+' / '+2*a+' = 0,5.']]},
+n=>{let a=n+1;return ['Қорапта '+a+' ақ және '+(2*a)+' қара шар бар. Ақ шар ықтималдығын пайызбен табыңыз (жүздікке дейін).',33.33,['P = '+a+' / '+3*a+' = 1/3.','Пайызбен: 100/3 ≈ 33,33%.'],' %']},
+n=>{let a=n+1;return ['Қорапта '+a+' қызыл, '+a+' көк шар бар. Шарды қайтарып салып, екі рет аламыз. Екі рет те қызыл шығу ықтималдығын табыңыз.',0.25,['Әр алуда P = '+a+' / '+2*a+' = 1/2.','Алулар тәуелсіз: P = (1/2)² = 0,25.']]}]],
+['Статистика','6–9','Арифметикалық орта барлық мәндердің қосындысын олардың санына бөлу арқылы табылады. Медиана реттелген қатардың ортасындағы мәнді сипаттайды.','x̄=(x₁+…+xₙ)/n;  R=xmax−xmin',[
+n=>{let a=n+1;return [a+', '+(a+2)+', '+(a+4)+' сандарының орташа мәнін табыңыз.',a+2,['Қосынды = '+(3*a+6)+'.','Орташа = '+(3*a+6)+' / 3 = '+(a+2)+'.']]},
+n=>{let a=n+1;return [a+', '+(a+1)+', '+(a+5)+', '+(a+8)+' қатарының құлашын табыңыз.',8,['Ең үлкен мән '+(a+8)+', ең кіші мән '+a+'.','Құлаш = '+(a+8)+' − '+a+' = 8.']]},
+n=>{let a=n+1;return [a+', '+(a+2)+', '+(a+6)+', '+(a+10)+' қатарының медианасын табыңыз.',a+4,['Қатар өсу ретімен берілген.','Ортадағы екі мән: '+(a+2)+' және '+(a+6)+'.','Медиана = ('+(a+2)+' + '+(a+6)+')/2 = '+(a+4)+'.']]}]]
+];
+
+topics[0][4][2]=n=>{let a=1000+100*n;return ['Тауар бағасы 20% өсті, кейін 25% төмендеді. Соңғы баға '+a+' ₸. Бастапқы бағасы қанша?',a/0.9,['Жалпы көбейткіш = 1,2 × 0,75 = 0,9.','0,9x = '+a+'.','x = '+a+' / 0,9 ≈ '+(a/0.9).toFixed(2)+'.']]};
+topics[0][4][2]=n=>{let a=900+90*n;return ['Тауар бағасы 20% өсті, кейін 25% төмендеді. Соңғы баға '+a+' ₸. Бастапқы бағасы қанша?',a/0.9,['Жалпы көбейткіш = 1,2 × 0,75 = 0,9.','0,9x = '+a+'.','x = '+a+' / 0,9 = '+a/0.9+'.']]};
+topics[10][4][2]=n=>{let a=n+2;return ['f(x)=x²−'+2*a+'x+'+(a*a+3)+' болса, f(f('+a+')) мәнін табыңыз.',(3-a)**2+3,['f(x) = (x−'+a+')² + 3.','f('+a+') = 3.','f(3) = (3−'+a+')² + 3 = '+((3-a)**2+3)+'.']]};
+topics[17][4][2]=n=>{let a=n+1;return ['f(x)=x³−'+3*a+'x²+'+3*a*a+'x функциясының x='+ (a+1)+' нүктесіндегі жанамасының y осімен қиылысу ординатасын табыңыз.',(a+1)**3-3*a*(a+1)**2+3*a*a*(a+1)-3*(a+1),['f′(x) = 3(x−'+a+')², сондықтан f′('+ (a+1)+') = 3.','f('+ (a+1)+') = '+((a+1)**3-3*a*(a+1)**2+3*a*a*(a+1))+'.','Жанама: y=f(x₀)+f′(x₀)(x−x₀). x=0 қойсақ y = '+((a+1)**3-3*a*a*(a+1)-3*(a+1))+'.']]};
+topics[19][4][2]=n=>{let a=n+1;return ['Тікбұрышты үшбұрыш катеттері '+3*a+' см және '+4*a+' см. Іштей сызылған шеңбердің радиусын табыңыз.',a,['Гипотенуза c = '+5*a+' см.','r = (a₁+b₁−c)/2.','r = ('+3*a+'+'+4*a+'−'+5*a+')/2 = '+a+' см.'],' см']};
+topics[22][4][2]=n=>{let a=n+1;return ['Цилиндр мен конустың радиустары '+3*a+' см, биіктіктері 2 см. Көлемдер айырмасын π-ге бөліңіз.',12*a*a,['Vцилиндр = πr²h = '+18*a*a+'π.','Vконус = πr²h/3 = '+6*a*a+'π.','Айырма / π = '+12*a*a+'.']]};
+topics[23][4][2]=n=>{let a=n+1,den=(4*a+4)*(4*a+3),num=(2*a+1)*2*a,v=Math.round(10000*num/den)/100;return ['Қорапта '+(2*a+1)+' қызыл және '+(2*a+3)+' көк шар бар. Қайтармай екі шар алғанда екеуі де қызыл болу ықтималдығын пайызбен жүздікке дейін табыңыз.',v,['Бірінші қызыл ықтималдығы = '+(2*a+1)+'/'+(4*a+4)+'.','Екінші қызыл ықтималдығы = '+(2*a)+'/'+(4*a+3)+'.','P = '+num+'/'+den+' ≈ '+v.toString().replace('.',',')+'%.'] ,' %']};
+
+const subjects=[
+{id:'physics',name:'Физика',ru:'Физика',en:'Physics',icon:'⚛',spec:'https://testcenter.kz/wp-content/uploads/2025/10/11_%D0%A4%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0_%D0%BA%D0%B0%D0%B7.pdf',topics:[
+['Кинематика','Қозғалыс жылдамдық пен үдеу арқылы сипатталады. Бірқалыпты қозғалыста жылдамдық тұрақты.','v=s/t; a=(v−v₀)/t; s=vt',[
+['Жылдамдықтың SI бірлігі қандай?','м/с','м/с|м/с²|Н|Вт','Жылдамдық орын ауыстырудың уақытқа қатынасымен өлшенеді.'],
+['Дене тыныштықтан 2 м/с² үдеумен 3 с қозғалды. Соңғы жылдамдығы?','6 м/с','6 м/с|1,5 м/с|5 м/с|9 м/с','v=v₀+at=0+2·3=6 м/с.'],
+['Дене бірдей жолды 30 және 60 км/сағ жылдамдықпен өтті. Орташа жылдамдық?','40 км/сағ','40 км/сағ|45 км/сағ|30 км/сағ|50 км/сағ','vорт=2v₁v₂/(v₁+v₂)=40 км/сағ.']]],
+['Динамика','Ньютонның екінші заңы күш, масса және үдеуді байланыстырады.','F=ma; Fау=mg',[
+['Ньютонның екінші заңының формуласы?','F=ma','F=ma|F=mv|F=m/a|F=mg²','Қорытқы күш масса мен үдеудің көбейтіндісіне тең.'],
+['Массасы 4 кг денеге 12 Н қорытқы күш әсер етеді. Үдеу?','3 м/с²','3 м/с²|48 м/с²|8 м/с²|0,33 м/с²','a=F/m=12/4=3 м/с².'],
+['Массасы 2 кг денеге 10 Н күш, оған қарсы 4 Н үйкеліс әсер етеді. Үдеу?','3 м/с²','3 м/с²|7 м/с²|5 м/с²|6 м/с²','Fқ=10−4=6 Н, a=6/2=3 м/с².']]],
+['Энергия','Кинетикалық энергия қозғалысқа тәуелді. Тұйық жүйеде толық механикалық энергия сақталады.','Eк=mv²/2; Eп=mgh; A=Fs',[
+['Кинетикалық энергия формуласы?','mv²/2','mv²/2|mgh|F/t|mv','Кинетикалық энергия жылдамдық квадратына тәуелді.'],
+['Массасы 2 кг дененің жылдамдығы 3 м/с. Кинетикалық энергиясы?','9 Дж','9 Дж|6 Дж|18 Дж|3 Дж','Eк=2·3²/2=9 Дж.'],
+['2 кг дене 5 м биіктіктен тыныштықтан құлайды. g=10 м/с². Ауа кедергісі жоқ. Жерге жетердегі энергиясы?','100 Дж','100 Дж|50 Дж|20 Дж|10 Дж','Eк=Eп=mgh=2·10·5=100 Дж.']]],
+['Жылу физикасы','Жылу мөлшері массаға, меншікті жылусыйымдылыққа және температура өзгерісіне тәуелді.','Q=cmΔT; pV/T=const (тұрақты газ мөлшері)',[
+['Меншікті жылусыйымдылық бірлігі?','Дж/(кг·К)','Дж/(кг·К)|Н/м|Па|Вт','Бұл бір килограмды бір кельвинге қыздыруға қажет энергия.'],
+['1 кг суды 2°C қыздыруға қанша жылу керек? c=4200 Дж/(кг·°C).','8400 Дж','8400 Дж|4200 Дж|2100 Дж|42000 Дж','Q=4200·1·2=8400 Дж.'],
+['Газдың абсолют температурасы екі есе өсіп, көлемі тұрақты қалды. Қысым қалай өзгереді?','2 есе өседі','2 есе өседі|2 есе кемиді|4 есе өседі|Өзгермейді','Тұрақты көлемде p/T=const.']]],
+['Электр тогы','Тізбек бөлігі үшін ток күші кернеудің кедергіге қатынасына тең.','I=U/R; P=UI; Rтізб=R₁+R₂',[
+['Ток күшінің бірлігі?','Ампер','Ампер|Вольт|Ом|Кулон','Ток күші ампермен өлшенеді.'],
+['U=12 В, R=4 Ом. Ток күші?','3 А','3 А|48 А|8 А|0,33 А','I=U/R=12/4=3 А.'],
+['Тізбектей жалғанған 2 Ом және 4 Ом резисторларға 12 В берілді. Қуат?','24 Вт','24 Вт|72 Вт|12 Вт|6 Вт','R=6 Ом, I=2 А, P=UI=24 Вт.']]],
+['Толқындар','Толқын жылдамдығы толқын ұзындығы мен жиіліктің көбейтіндісіне тең.','v=λf; T=1/f',[
+['Жиілік бірлігі?','Герц','Герц|Джоуль|Паскаль|Ватт','1 Гц — секундтағы бір тербеліс.'],
+['λ=2 м, f=5 Гц. Толқын жылдамдығы?','10 м/с','10 м/с|2,5 м/с|7 м/с|0,4 м/с','v=2·5=10 м/с.'],
+['Жиілік 4 Гц болса, 20 секундтағы тербеліс саны?','80','80|5|24|0,2','N=ft=4·20=80.']]],
+['Оптика','Жұқа линза үшін фокус аралығы зат пен кескін қашықтықтарымен байланысты.','1/F=1/d+1/f; D=1/F',[
+['Оптикалық күш бірлігі?','Диоптрия','Диоптрия|Люмен|Ватт|Герц','Фокус аралығы метрмен алынады.'],
+['Жинағыш линзаның F=0,5 м. Оптикалық күші?','2 дптр','2 дптр|0,5 дптр|5 дптр|50 дптр','D=1/0,5=2 дптр.'],
+['Жинағыш линза F=10 см, зат қашықтығы 20 см. Нақты кескін қашықтығы?','20 см','20 см|10 см|30 см|5 см','1/f=1/10−1/20=1/20.']]],
+['Атом және ядро','Фотон энергиясы жиілікке пропорционал. Радиоактивті ядролардың саны жартылай ыдырау заңына бағынады.','E=hf; N=N₀·(1/2)^(t/T)',[
+['Фотон энергиясының формуласы?','E=hf','E=hf|E=mc|E=mv|E=Fh','h — Планк тұрақтысы.'],
+['Жартылай ыдырау периоды 2 сағ. 8 сағаттан соң бастапқы ядролардың қандай бөлігі қалады?','1/16','1/16|1/4|1/8|1/2','4 период өтеді, (1/2)⁴=1/16.'],
+['Жиілік екі есе артса, фотон энергиясы қалай өзгереді?','2 есе өседі','2 есе өседі|2 есе кемиді|4 есе өседі|Өзгермейді','E=hf болғандықтан энергия жиілікке тура пропорционал.']]]
+]},
+{id:'chemistry',name:'Химия',ru:'Химия',en:'Chemistry',icon:'⚗',spec:'https://testcenter.kz/wp-content/uploads/2025/11/13_%D0%A5%D0%B8%D0%BC%D0%B8%D1%8F_%D0%BA%D0%B0%D0%B7.pdf',topics:[
+['Атом құрылысы','Атом ядросында протондар мен нейтрондар болады. Бейтарап атомда электрон саны протон санына тең.','Z=p; A=p+n',[
+['Элементтің реттік нөмірі нені көрсетеді?','Протон санын','Протон санын|Нейтрон санын|Молекула санын|Массаны','Реттік нөмір ядро зарядына тең.'],
+['Көміртек-12 ядросындағы нейтрон саны?','6','6|12|18|4','A−Z=12−6=6.'],
+['Na⁺ ионында электрон саны?','10','10|11|12|23','Натрийдің Z=11, бір электрон жоғалтқанда 10 қалады.']]],
+['Периодтық жүйе','Элементтер атомдық нөмірінің өсу ретімен орналасады. Бір топ элементтерінің қасиеттерінде ұқсастық бар.','Z — реттік нөмір',[
+['Сілтілік металдар қай топта?','1-топ','1-топ|17-топ|18-топ|16-топ','Сутектен басқа 1-топ элементтері сілтілік металдарға жатады.'],
+['Хлор қай топта?','17-топ','17-топ|18-топ|1-топ|2-топ','Хлор — галоген.'],
+['Na мен Cl салыстырғанда электртерістілігі жоғарысы?','Cl','Cl|Na|Екеуі тең|Анықталмайды','Периодта солдан оңға электртерістілік жалпы артады.']]],
+['Химиялық байланыс','Атомдар электрон беру, қабылдау немесе ортақтасу арқылы байланыс түзеді.','Иондық: NaCl; ковалентті: H₂',[
+['NaCl байланысы негізінен қандай?','Иондық','Иондық|Металдық|Ковалентті полюссіз|Сутектік','Na⁺ және Cl⁻ иондары тартылады.'],
+['H₂ молекуласындағы байланыс?','Ковалентті полюссіз','Ковалентті полюссіз|Иондық|Металдық|Ковалентті полюсті','Бірдей атомдар электрон жұбын тең бөліседі.'],
+['Судағы O–H байланысының түрі?','Ковалентті полюсті','Ковалентті полюсті|Иондық|Металдық|Ковалентті полюссіз','Оттектің электртерістілігі жоғары.']]],
+['Зат мөлшері','Моль бөлшектердің белгілі санын білдіреді. Зат мөлшерін масса мен молярлық масса арқылы есептейміз.','n=m/M; N=nNₐ',[
+['Мольдегі бөлшектер саны шамамен?','6,02·10²³','6,02·10²³|3,14·10⁸|1,6·10⁻¹⁹|9,8','Бұл Авогадро тұрақтысы.'],
+['18 г судың зат мөлшері (M=18 г/моль)?','1 моль','1 моль|18 моль|2 моль|0,5 моль','n=m/M=18/18=1 моль.'],
+['44 г CO₂ (M=44) және 32 г O₂ (M=32) зат мөлшерлері?','Тең','Тең|CO₂ көп|O₂ көп|Анықталмайды','Екеуі де 1 моль.']]],
+['Реакция теңдеулері','Химиялық теңдеуде атомдар саны сақталады. Коэффициенттер заттардың мольдік қатынасын көрсетеді.','2H₂+O₂→2H₂O',[
+['Массаның сақталу заңы бойынша не сақталады?','Жалпы масса','Жалпы масса|Температура|Көлем|Молекула саны','Жабық жүйеде жалпы масса сақталады.'],
+['2H₂+O₂→2H₂O теңдеуінде 1 моль O₂ қанша H₂ жұмсайды?','2 моль','2 моль|1 моль|3 моль|0,5 моль','Коэффициенттер қатынасы 2:1.'],
+['2 моль H₂ толық жанғанда қанша моль H₂O түзіледі?','2 моль','2 моль|1 моль|4 моль|0,5 моль','H₂:H₂O=2:2.']]],
+['Ерітінділер','Массалық үлес еріген зат массасының ерітінді массасына қатынасы.','w=mзат/mерітінді·100%',[
+['Массалық үлес 10% деген не?','100 г ерітіндіде 10 г зат','100 г ерітіндіде 10 г зат|10 г ерітіндіде 100 г зат|10 моль зат|100 г таза зат','Пайыз жүзден бір үлесті білдіреді.'],
+['20 г тұз 180 г суда еріді. Массалық үлесі?','10%','10%|20%|11,1%|90%','w=20/(20+180)·100%=10%.'],
+['100 г 20% ерітіндіге 100 г су қосылды. Жаңа үлес?','10%','10%|20%|40%|5%','Зат массасы 20 г, жалпы масса 200 г.']]],
+['Тотығу-тотықсыздану','Тотығу электрон берумен, тотықсыздану электрон қабылдаумен байланысты.','Zn⁰→Zn²⁺+2e⁻',[
+['Тотығу кезінде атом не істейді?','Электрон береді','Электрон береді|Электрон қабылдайды|Протон жоғалтады|Нейтрон қосады','Тотығу дәрежесі өседі.'],
+['NaCl құрамындағы Na тотығу дәрежесі?','+1','+1|−1|0|+2','Na⁺ ионының дәрежесі +1.'],
+['Fe⁰→Fe³⁺ ауысуында неше электрон беріледі?','3','3|1|2|6','Зарядтың өсуі үш электрон беруге сәйкес.']]],
+['Органикалық химия','Алкандар қаныққан көмірсутектер. Алкендерде көміртек арасындағы қос байланыс болады.','Алкандар CₙH₂ₙ₊₂; алкендер CₙH₂ₙ',[
+['Метан формуласы?','CH₄','CH₄|C₂H₆|CO₂|CH₃OH','Метан — ең қарапайым алкан.'],
+['Этен формуласы?','C₂H₄','C₂H₄|C₂H₆|C₂H₂|CH₄','Этен CₙH₂ₙ формуласына сәйкес.'],
+['Этан мен этеннің негізгі айырмасы?','Байланыс түрі','Байланыс түрі|Көміртек саны|Оттек саны|Екеуі бір зат','Этенде C=C, этанда C–C бар.']]]
+]}
+];
+
+subjects.push(
+{id:'biology',name:'Биология',ru:'Биология',en:'Biology',icon:'❧',topics:[
+['Жасуша','Жасуша — тіршіліктің құрылымдық және қызметтік бірлігі. Ядро генетикалық ақпаратты сақтайды.','Митохондрия — АТФ түзілуінің негізгі орны',[
+['Жасушаның генетикалық ақпаратын сақтайтын органоид?','Ядро','Ядро|Рибосома|Лизосома|Гольджи аппараты','Ядроның құрамында ДНҚ бар.'],
+['Өсімдік жасушасында фотосинтез қайда жүреді?','Хлоропластта','Хлоропластта|Митохондрияда|Ядрода|Рибосомада','Хлоропласт хлорофиллді қамтиды.'],
+['Прокариот пен эукариоттың негізгі айырмасы?','Мембраналы ядроның болуы','Мембраналы ядроның болуы|ДНҚ-ның болуы|Мембрананың болуы|Рибосоманың болуы','Прокариотта мембранамен қоршалған ядро жоқ.']]],
+['Генетика','Ген тұқымқуалаушылық ақпараттың бірлігі. Мендель заңдары белгілердің берілуін сипаттайды.','Aa×Aa → 1AA:2Aa:1aa',[
+['Тұқымқуалаушылық бірлігі?','Ген','Ген|Ұлпа|Мүше|Организм','Ген — ДНҚ бөлігі.'],
+['Aa×Aa будандастыруында aa ықтималдығы?','25%','25%|50%|75%|100%','AA, Aa, Aa, aa қатынасында біреуі aa.'],
+['Толық доминанттылықта Aa×Aa фенотиптік қатынасы?','3:1','3:1|1:1|1:2:1|9:3:3:1','Доминантты фенотип үш үлес, рецессивті бір үлес.']]],
+['Эволюция','Табиғи сұрыпталу тұқымқуалайтын өзгергіштік пен орта жағдайына байланысты.','Бейімделу → ұрпақ қалдырудағы айырмашылық',[
+['Табиғи сұрыпталу теориясымен байланысты ғалым?','Ч. Дарвин','Ч. Дарвин|Г. Мендель|Л. Пастер|Р. Гук','Дарвин табиғи сұрыпталудың эволюциядағы рөлін түсіндірді.'],
+['Эволюцияға материал болатын өзгергіштік?','Тұқымқуалайтын','Тұқымқуалайтын|Тек модификациялық|Жасқа байланысты ғана|Жаттығу нәтижесі ғана','Генетикалық өзгерістер ұрпаққа берілуі мүмкін.'],
+['Гомологты мүшелердің ортақ белгісі?','Шығу тегі','Шығу тегі|Қызметі міндетті түрде бірдей|Тіршілік ортасы|Өлшемі','Құрылысының негізі ортақ болуы мүмкін.']]],
+['Адам физиологиясы','Қанайналым оттекті тасымалдауға қатысады. Жүрек қанды тамырлар арқылы айдайды.','Үлкен қанайналым: сол қарынша → дене → оң жүрекше',[
+['Қанда оттекті негізінен не тасымалдайды?','Гемоглобин','Гемоглобин|Тромбоциттер|Плазма ақуыздары|Лейкоциттер','Гемоглобин эритроциттерде орналасады.'],
+['Жүректің сол қарыншасынан қан қайда өтеді?','Қолқаға','Қолқаға|Өкпе артериясына|Оң жүрекшеге|Қуыс венаға','Үлкен қанайналым қолқадан басталады.'],
+['Өкпеде газ алмасудың негізгі орны?','Альвеола','Альвеола|Кеңірдек|Көмей|Бронх','Жұқа альвеола қабырғасы газ алмасуға мүмкіндік береді.']]],
+['Өсімдіктер','Өсімдік жарық энергиясын органикалық заттарды түзуге пайдаланады.','6CO₂+6H₂O→C₆H₁₂O₆+6O₂ (жарық)',[
+['Фотосинтезге қажет жасыл пигмент?','Хлорофилл','Хлорофилл|Гемоглобин|Меланин|Кератин','Хлорофилл жарықты сіңіреді.'],
+['Су мен минералдарды жоғары тасымалдайтын ұлпа?','Ксилема','Ксилема|Флоэма|Эпидерма|Түзуші ұлпа','Ксилема суды тамырдан жоғары жеткізеді.'],
+['Органикалық заттарды тасымалдайтын ұлпа?','Флоэма','Флоэма|Ксилема|Устьице|Тоз','Флоэма фотосинтез өнімдерін тасымалдайды.']]],
+['Экология','Экожүйеде зат айналымы мен энергия ағыны жүреді. Қоректік тізбек өндірушілерден басталуы мүмкін.','Өндіруші → тұтынушы → ыдыратушы',[
+['Экожүйедегі өндірушілердің мысалы?','Жасыл өсімдік','Жасыл өсімдік|Қасқыр|Саңырауқұлақ|Қоян','Өсімдіктер фотосинтез арқылы органикалық зат түзеді.'],
+['Ыдыратушыларға жататындар?','Кейбір бактериялар мен саңырауқұлақтар','Кейбір бактериялар мен саңырауқұлақтар|Тек шөпқоректілер|Тек жыртқыштар|Барлық өсімдіктер','Олар органикалық қалдықтарды ыдыратады.'],
+['Қоректік деңгей жоғарылаған сайын қолжетімді энергия әдетте қалай өзгереді?','Азаяды','Азаяды|Артады|Өзгермейді|Нөлден басталады','Энергияның бір бөлігі жылу түрінде таралады.']]],
+['Жасушалық бөліну','Митозда хромосома саны әдетте сақталады, мейозда екі есе азаяды.','2n → митоз → 2n; 2n → мейоз → n',[
+['Митоз нәтижесінде әдетте неше жасуша түзіледі?','2','2|4|8|1','Бір жасушадан екі жасуша түзіледі.'],
+['Мейоздың толық нәтижесінде әдетте неше гаплоидты жасуша?','4','4|2|8|1','Екі рет бөліну төрт жасуша береді.'],
+['Кроссинговер мейоздың қай кезеңінде?','Профаза I','Профаза I|Метафаза II|Телофаза II|Интерфаза','Гомологты хромосомалар бөліктерімен алмасады.']]],
+['Биохимия','Ферменттер — биологиялық катализаторлар. Олардың белсенділігі орта жағдайына тәуелді.','Фермент + субстрат ⇄ кешен → өнім',[
+['Ферменттің негізгі қызметі?','Реакцияны жылдамдату','Реакцияны жылдамдату|ДНҚ-ны алмастыру|Оттек өндіру|Энергияны сақтау','Фермент активтену энергиясын төмендетеді.'],
+['Ақуыздың мономерлері?','Аминқышқылдары','Аминқышқылдары|Нуклеотидтер|Глюкоза|Глицерин','Ақуыз аминқышқылдарынан құралады.'],
+['Жоғары температурада көптеген ферменттің белсенділігі неге төмендейді?','Денатурация','Денатурация|Митоз|Осмос|Диффузия','Кеңістіктік құрылым өзгереді.']]]
+]},
+{id:'history',name:'Қазақстан тарихы',ru:'История Казахстана',en:'History of Kazakhstan',icon:'🏛',topics:[
+['Ежелгі Қазақстан','Қазақстан аумағында сақ, ғұн және басқа ежелгі бірлестіктер өмір сүрді. Археологиялық деректер олардың мәдениетін зерттеуге көмектеседі.','Сақтар → б.з.б. I мыңжылдық',[
+['«Алтын адам» табылған Есік қорғаны қай өңірде?','Жетісу','Жетісу|Маңғыстау|Сарыарқа|Торғай','Есік қорғаны Алматы өңірінде орналасқан.'],
+['Томирис кімдердің патшайымы ретінде белгілі?','Массагеттер','Массагеттер|Ғұндар|Түріктер|Қаңлылар','Антикалық деректерде Томирис массагеттермен байланысты.'],
+['Ботай мәдениеті негізінен немен байланысты?','Жылқы шаруашылығымен','Жылқы шаруашылығымен|Теңіз саудасымен|Қағаз өндірісімен|Темір жолмен','Ботай қонысы жылқыны ерте пайдаланумен белгілі.']]],
+['Түрік дәуірі','Түрік қағанаты VI ғасырда құрылды. Ұлы Жібек жолы сауда мен мәдени байланыстарға ықпал етті.','552 — Түрік қағанатының құрылуы',[
+['Түрік қағанаты құрылған жыл?','552','552|603|751|1219','Бумын қаған тұсында 552 жылы құрылды.'],
+['Талас шайқасы қай жылы?','751','751|552|960|1465','Талас шайқасы 751 жылы өтті.'],
+['Орхон жазбаларының тілі?','Көне түркі тілі','Көне түркі тілі|Латын тілі|Парсы тілі|Қытай тілі','Орхон жазбалары көне түркі жазба мұрасы.']]],
+['Қазақ хандығы','Қазақ хандығы XV ғасырда Керей мен Жәнібек сұлтандардың бастауымен құрылды.','1465–1466 — хандықтың құрылу мерзімі ретінде жиі көрсетіледі',[
+['Қазақ хандығының негізін қалаушылар?','Керей мен Жәнібек','Керей мен Жәнібек|Абылай мен Кенесары|Тәуке мен Есім|Қасым мен Хақназар','Олар Қазақ хандығының негізін қалады.'],
+['«Жеті жарғы» қай ханмен байланысты?','Тәуке хан','Тәуке хан|Керей хан|Абылай хан|Кенесары хан','Заңдар жинағы Тәуке ханмен байланысты.'],
+['Қасым ханның заңдар жинағы қалай аталады?','Қасым ханның қасқа жолы','Қасым ханның қасқа жолы|Жеті жарғы|Есім ханның ескі жолы|Төре бітігі','Қасым ханның заңдары осы атаумен белгілі.']]],
+['XVIII ғасыр','XVIII ғасырда қазақ жүздері жоңғар шапқыншылығына қарсы күресті. Абылай хан дипломатиялық қатынастар жүргізді.','1723 — «Ақтабан шұбырынды» басталған кезең',[
+['«Ақтабан шұбырынды» басталған жыл?','1723','1723|1731|1771|1822','Жоңғар шапқыншылығы ауыр зардап әкелді.'],
+['Аңырақай шайқасы кімдерге қарсы өтті?','Жоңғарларға','Жоңғарларға|Қоқанға|Хиуаға|Бұхарға','Бұл жоңғарларға қарсы күрестің ірі шайқасы.'],
+['Абылай ханның дипломатиясы негізінен қай екі ірі көршімен байланысты?','Ресей мен Қытай','Ресей мен Қытай|Үндістан мен Иран|Франция мен Испания|Жапония мен Корея','Абылай Ресей және Цин империясымен қатынас жүргізді.']]],
+['XIX ғасыр','XIX ғасырда отарлық басқару реформалары жүрді. Кенесары қозғалысы 1837–1847 жылдарды қамтыды.','1822 — «Сібір қырғыздары туралы жарғы»',[
+['Кенесары көтерілісі басталған жыл?','1837','1837|1822|1916|1847','Көтеріліс 1837 жылы басталды.'],
+['1822 жылғы жарғымен байланысты тұлға?','М. Сперанский','М. Сперанский|А. Байтұрсынұлы|Ш. Уәлиханов|Ы. Алтынсарин','Жарғы Сперанский реформасымен байланысты.'],
+['Ыбырай Алтынсариннің ағартушылық қызметінің бағыты?','Мектеп ашу','Мектеп ашу|Хандық құру|Әскери жорық|Темір жол салу','Алтынсарин мектептер ашып, оқулықтар жазды.']]],
+['XX ғасыр','XX ғасыр басында Алаш қозғалысы ұлттық автономия идеясын көтерді. Кеңестік кезеңде ірі әлеуметтік өзгерістер болды.','1917 — Алаш автономиясы жарияланған жыл',[
+['Алаш қозғалысының жетекшілерінің бірі?','Ә. Бөкейхан','Ә. Бөкейхан|А. Құнанбайұлы|К. Қасымұлы|Ә. Молдағұлова','Әлихан Бөкейхан Алаш қозғалысының жетекшісі болды.'],
+['Тың игеру науқаны басталған жыл?','1954','1954|1931|1965|1986','Тың игеру 1954 жылы басталды.'],
+['Желтоқсан оқиғасы қай жылы болды?','1986','1986|1991|1979|1937','1986 жылғы желтоқсанда Алматыда наразылық болды.']]],
+['Тәуелсіз Қазақстан','Қазақстан тәуелсіздігін 1991 жылы жариялады. Мемлекеттік рәміздер мен Конституция тәуелсіз мемлекеттің институттарын қалыптастырды.','1991 — тәуелсіздік; 1995 — Конституция',[
+['Қазақстан тәуелсіздігі жарияланған күн?','16 желтоқсан 1991','16 желтоқсан 1991|25 қазан 1990|30 тамыз 1995|4 маусым 1992','Конституциялық заң 1991 жылғы 16 желтоқсанда қабылданды.'],
+['Қазіргі Конституция қабылданған жыл?','1995','1995|1993|1991|1997','Конституция 1995 жылғы 30 тамызда қабылданды.'],
+['Қазақстанның ұлттық валютасы енгізілген жыл?','1993','1993|1991|1995|1998','Теңге 1993 жылғы 15 қарашада енгізілді.']]]
+]},
+{id:'geography',name:'География',ru:'География',en:'Geography',icon:'◎',topics:[
+['Картография','Масштаб картадағы қашықтықтың жер бетіндегі қашықтыққа қатынасын көрсетеді.','M=1:n; нақты қашықтық = картадағы қашықтық · n',[
+['1:100 000 масштабында 1 см неше км?','1 км','1 км|10 км|100 км|0,1 км','100 000 см = 1 км.'],
+['Ендік сызықтары қалай аталады?','Параллельдер','Параллельдер|Меридиандар|Изобаралар|Горизонтальдар','Параллельдер экваторға параллель орналасады.'],
+['Бастапқы меридиан бойлығы?','0°','0°|90°|180°|45°','Гринвич меридианы 0° бойлық ретінде алынады.']]],
+['Литосфера','Литосфера жер қыртысы мен мантияның жоғарғы қатты бөлігін қамтиды. Тектоникалық қозғалыстар жер бедерін өзгертеді.','Литосфералық тақталар → жер бедері',[
+['Жердің ең сыртқы қатты қабығы?','Жер қыртысы','Жер қыртысы|Ядро|Ішкі ядро|Атмосфера','Қыртыс — Жердің сыртқы қатты қабаты.'],
+['Жер сілкінісін тіркейтін құрал?','Сейсмограф','Сейсмограф|Барометр|Гигрометр|Термометр','Сейсмограф тербелістерді тіркейді.'],
+['Магма жер бетіне шыққанда қалай аталады?','Лава','Лава|Гейзер|Морена|Құм','Жер бетіне шыққан магма лава деп аталады.']]],
+['Атмосфера','Ауа райы атмосфераның төменгі қабаты тропосферада қалыптасады. Климат ұзақ мерзімді жағдайларды сипаттайды.','Температураның орташа мәні = ΣT/n',[
+['Ауа райы қалыптасатын негізгі қабат?','Тропосфера','Тропосфера|Стратосфера|Мезосфера|Термосфера','Бұл қабатта су буының көп бөлігі орналасқан.'],
+['Ауа қысымын өлшейтін құрал?','Барометр','Барометр|Термометр|Флюгер|Гигрометр','Барометр қысымды өлшейді.'],
+['Озон қабаты негізінен қайда?','Стратосферада','Стратосферада|Тропосферада|Экзосферада|Мантияда','Озонның негізгі бөлігі стратосферада.']]],
+['Гидросфера','Гидросфераға мұхиттар, өзендер, көлдер, мұздықтар және жерасты сулары кіреді.','Өзен ағыны: бастау → саға',[
+['Жердегі ең үлкен мұхит?','Тынық мұхиты','Тынық мұхиты|Атлант мұхиты|Үнді мұхиты|Солтүстік Мұзды мұхит','Тынық мұхиты ауданы ең үлкен.'],
+['Өзеннің теңізге не көлге құятын жері?','Саға','Саға|Бастау|Аңғар|Сала','Өзен сағасында ағыс аяқталады.'],
+['Су буының сұйыққа айналуы?','Конденсация','Конденсация|Булану|Сублимация|Эрозия','Конденсацияда бу сұйыққа айналады.']]],
+['Қазақстанның жер бедері','Қазақстанда жазықтар, үстірттер және таулар бар. Шығыс пен оңтүстік-шығыста биік таулар орналасқан.','Алтай — шығыс; Тянь-Шань — оңтүстік-шығыс',[
+['Қазақстанның оңтүстік-шығысындағы тау жүйесі?','Тянь-Шань','Тянь-Шань|Орал|Мұғалжар|Ұлытау','Тянь-Шань оңтүстік-шығыста орналасқан.'],
+['Каспий маңы ойпаты Қазақстанның қай бөлігінде?','Батысында','Батысында|Шығысында|Солтүстік-шығысында|Оңтүстік-шығысында','Ойпат елдің батысында.'],
+['Сарыарқаға тән жер бедері?','Ұсақ шоқылы','Ұсақ шоқылы|Мұздықты жазық қана|Жанартаулық аралдар|Жағалық дельта','Сарыарқа — Қазақтың ұсақ шоқысы.']]],
+['Халық географиясы','Халық тығыздығы халық санының аумақ ауданына қатынасы. Урбандалу қала халқы үлесінің өсуін қамтиды.','D=N/S',[
+['Халық тығыздығының өлшемі?','адам/км²','адам/км²|км/адам|кг/м²|адам/сағ','Халық санын ауданға бөлеміз.'],
+['Урбандалу деген не?','Қалалардың және қала халқының өсуі','Қалалардың және қала халқының өсуі|Жауынның өсуі|Мұздықтардың өсуі|Өзеннің тасуы','Урбандалу қалалардың рөлін арттырады.'],
+['Табиғи өсім қалай есептеледі?','Туғандар − қайтыс болғандар','Туғандар − қайтыс болғандар|Туғандар + көшкендер|Қала − ауыл|Аудан / халық','Табиғи өсім туу мен өлім айырмасы.']]],
+['Экономикалық география','Шаруашылық салалары табиғи ресурстар мен еңбек күшіне байланысты орналасады. Көлік аймақтар арасындағы байланысты қамтамасыз етеді.','ЖІӨ — жалпы ішкі өнім',[
+['Бастапқы секторға тән қызмет?','Ауыл шаруашылығы','Ауыл шаруашылығы|Банк қызметі|Бағдарламалау|Туризм','Бастапқы сектор табиғи ресурстарды өндіреді.'],
+['Жаңартылатын энергия көзі?','Күн энергиясы','Күн энергиясы|Көмір|Мұнай|Табиғи газ','Күн энергиясы жаңартылатын ресурс.'],
+['Қазақстанның батысында маңызды пайдалы қазба?','Мұнай','Мұнай|Алмас қана|Тас тұзы ғана|Мәрмәр ғана','Батыс Қазақстан мұнай-газ ресурстарымен ерекшеленеді.']]],
+['Экология және табиғи зоналар','Табиғат зоналары жылу мен ылғал арақатынасына тәуелді. Географиялық қабықта табиғи компоненттер өзара байланысқан.','Орманды дала → дала → шөлейт → шөл (Қазақстанда солтүстіктен оңтүстікке)',[
+['Қазақстанда солтүстіктен оңтүстікке қарай ылғал жалпы қалай өзгереді?','Азаяды','Азаяды|Артады|Тұрақты|Алдымен міндетті түрде артады','Жауын-шашын жалпы азайып, құрғақтық күшейеді.'],
+['Шөл өсімдіктеріне тән бейімделу?','Құрғақшылыққа төзімділік','Құрғақшылыққа төзімділік|Тек су астында өсу|Ылғалға шексіз тәуелділік|Тек мұзда өсу','Шөл өсімдіктері су тапшылығына бейімделген.'],
+['Қорықтың негізгі мақсаты?','Табиғи кешендерді қорғау','Табиғи кешендерді қорғау|Кен өндіру|Қала салу|Ағашты жаппай кесу','Қорық табиғи кешендер мен түрлерді сақтайды.']]]
+]}
+);
+
+const calc={
+physics:[
+[0,n=>{let v=5+n,t=4;return ['Дене '+v+' м/с жылдамдықпен '+t+' с қозғалды. Жолы?',v*t,'s=vt='+v+'·'+t+'='+(v*t),' м']}],
+[0,n=>{let a=n+2,t=3;return ['Дене тыныштықтан '+a+' м/с² үдеумен '+t+' с қозғалды. Жылдамдығы?',a*t,'v=at='+a+'·3='+a*t,' м/с']}],
+[1,n=>{let m=n+2,F=3*m;return ['Массасы '+m+' кг денеге '+F+' Н қорытқы күш әсер етеді. Үдеу?',3,'a=F/m='+F+'/'+m+'=3',' м/с²']}],
+[2,n=>{let m=n+1,v=4;return ['Массасы '+m+' кг дененің жылдамдығы 4 м/с. Кинетикалық энергиясы?',8*m,'E=mv²/2='+m+'·16/2='+8*m,' Дж']}],
+[2,n=>{let h=n+2;return ['2 кг дене '+h+' м биіктікте. g=10 м/с². Потенциалдық энергиясы?',20*h,'E=mgh=2·10·'+h+'='+20*h,' Дж']}],
+[3,n=>{let m=n+1;return ['Массасы '+m+' кг суды 2°C қыздыруға қажет жылу? c=4200 Дж/(кг·°C).',8400*m,'Q=cmΔT=4200·'+m+'·2='+8400*m,' Дж']}],
+[4,n=>{let R=n+2,U=3*R;return ['Кедергі '+R+' Ом, кернеу '+U+' В. Ток күші?',3,'I=U/R='+U+'/'+R+'=3',' А']}],
+[4,n=>{let R=n+2;return ['Тізбектей жалғанған '+R+' Ом және '+R+' Ом резисторларға '+4*R+' В берілді. Қуат?',8*R,'Rжал='+2*R+' Ом, I=2 А, P=UI='+4*R+'·2='+8*R,' Вт']}],
+[5,n=>{let f=n+1;return ['Толқын жиілігі '+f+' Гц, ұзындығы 3 м. Жылдамдық?',3*f,'v=λf=3·'+f+'='+3*f,' м/с']}],
+[7,n=>{let m=256+4*n;return ['Жартылай ыдырау периоды 2 сағ. 4 сағаттан кейін бастапқы '+m+' ядроның орташа нешеуі қалады?',m/4,'N='+m+'·(1/2)²='+m/4,'']}]
+],
+chemistry:[
+[0,n=>{let z=2+n%16,m=z+2+Math.floor(n/16);return ['Шартты атомда Z='+z+', A='+m+'. Нейтрон саны?',m-z,'n=A−Z='+m+'−'+z+'='+(m-z),'']}],
+[3,n=>{let m=n+1;return [m*18+' г судың (M=18 г/моль) зат мөлшері?',m,'n=m/M='+m*18+'/18='+m,' моль']}],
+[3,n=>{let m=n+1;return [m+' моль CO₂ массасы (M=44 г/моль)?',44*m,'m=nM='+m+'·44='+44*m,' г']}],
+[4,n=>{let m=n+1;return [m+' моль O₂ толық реакцияға түсуі үшін 2H₂+O₂→2H₂O теңдеуі бойынша қанша H₂ керек?',2*m,'n(H₂)=2n(O₂)=2·'+m+'='+2*m,' моль']}],
+[5,n=>{let m=n+1;return [10*m+' г тұз бен '+90*m+' г судан тұратын ерітіндідегі тұз үлесі?',10,'w='+10*m+'/'+100*m+'·100%=10%','%']}],
+[5,n=>{let m=100+10*n;return [m+' г 20% ерітіндіге '+m+' г су қосылды. Жаңа массалық үлес?',10,'Зат массасы '+m*0.2+' г, ерітінді массасы '+2*m+' г. w=10%','%']}],
+[6,n=>{let m=n+1;return [m+' моль Fe атомы Fe³⁺ ионына айналса, неше моль электрон беріледі?',3*m,'Fe→Fe³⁺+3e⁻. n(e⁻)=3·'+m+'='+3*m,' моль']}],
+[7,n=>{let c=n+1;return ['Алканда көміртек саны '+c+'. Сутек атомдарының саны?',2*c+2,'CₙH₂ₙ₊₂ бойынша 2·'+c+'+2='+2*c+2,'']}],
+[3,n=>{let m=n+1;return [m+' моль N₂ молекуласының жалпы саны неше ·10²³? Nₐ≈6,02·10²³.',6.02*m,'N=nNₐ='+m+'·6,02·10²³='+6.02*m+'·10²³','']}],
+[4,n=>{let m=n+1;return ['CaCO₃→CaO+CO₂ теңдеуі бойынша '+100*m+' г CaCO₃ толық ыдырады. M(CaCO₃)=100, M(CO₂)=44 г/моль. CO₂ массасы?',44*m,'n='+m+' моль, m(CO₂)='+m+'·44='+44*m,' г']}]
+],
+biology:[
+[1,n=>{let m=4*(n+1);return ['Aa×Aa кезінде '+m+' ұрпақтың күтілетін aa саны (толық доминанттылық)?',m/4,'P(aa)=1/4, күтілетін саны='+m+'/4='+m/4,'']}],
+[1,n=>{let m=4*(n+1);return ['Aa×Aa кезінде '+m+' ұрпақтың доминантты фенотипінің күтілетін саны? Толық доминанттылық.',3*m/4,'P=3/4, '+m+'·3/4='+3*m/4,'']}],
+[5,n=>{let m=n+1;return ['Өндірушілерде '+1000*m+' кДж энергия бар. Келесі деңгейге 10% өтсе, қанша энергия өтеді?',100*m,'E=0,1·'+1000*m+'='+100*m,' кДж']}],
+[5,n=>{let m=n+1;return ['Өндірушілерде '+10000*m+' кДж. Екі келесі деңгейдің әрқайсысына 10% өтсе, екінші тұтынушыға қанша өтеді?',100*m,'E='+10000*m+'·0,1·0,1='+100*m,' кДж']}],
+[0,n=>{let m=n+1;return ['Диплоидты жасушада '+(2*m+2)+' хромосома. Қалыпты гамета неше хромосомалы?',m+1,'Гаметада жартысы: '+(2*m+2)+'/2='+(m+1),'']}],
+[6,n=>{let m=n+1;return ['Митоз арқылы '+m+' жасушаның әрқайсысы 3 рет бөлінеді. Барлығы қанша жасуша?',8*m,'Әр бастапқы жасушадан 2³=8, барлығы '+m+'·8='+8*m,'']}],
+[1,n=>{let m=4*(n+1);return ['Aa×aa будандастыруында '+m+' ұрпақтың күтілетін aa саны?',m/2,'Aa:aa=1:1, сондықтан '+m+'/2='+m/2,'']}],
+[5,n=>{let m=n+1;return ['Популяцияда '+100*m+' дара бар. Бір жылда 20% өсті. Жаңа саны?',120*m,'N='+100*m+'·1,2='+120*m,'']}]
+],
+geography:[
+[0,n=>{let d=n+1;return ['Масштаб 1:100 000. Картада '+d+' см. Нақты қашықтық?',d,'1 см=1 км, сондықтан '+d+' км',' км']}],
+[0,n=>{let d=n+1;return ['Масштаб 1:200 000. Картада '+d+' см. Нақты қашықтық?',2*d,'1 см=2 км, '+d+'·2='+2*d,' км']}],
+[5,n=>{let a=n+1;return ['Ауданы '+(10*a)+' км² аумақта '+(500*a)+' адам тұрады. Тығыздық?',50,'D=N/S='+500*a+'/'+10*a+'=50',' адам/км²']}],
+[5,n=>{let a=n+1;return ['Халық саны '+(1000*a)+', туғандар '+30*a+', қайтыс болғандар '+20*a+'. Табиғи өсім?',10*a,'Өсім='+30*a+'−'+20*a+'='+10*a,' адам']}],
+[2,n=>{let a=n+1;return ['Үш күннің температурасы '+a+'°C, '+(a+3)+'°C, '+(a+6)+'°C. Орташа мәні?',a+3,'Tорт=('+a+'+'+(a+3)+'+'+(a+6)+')/3='+(a+3),' °C']}],
+[0,n=>{let a=n+1;return ['Масштаб 1:500 000. Нақты қашықтық '+5*a+' км. Картада неше см?',a,'1 см=5 км, '+5*a+'/5='+a,' см']}],
+[5,n=>{let a=n+1;return ['Қала халқы '+60*a+' мың, ауыл халқы '+40*a+' мың. Қала халқының үлесі?',60,'w='+60*a+'/'+100*a+'·100%=60%','%']}],
+[2,n=>{let a=n+1;return ['Жылдық жауын-шашын '+12*a+' мм. Айлық орташа мөлшері?',a,'Pорт='+12*a+'/12='+a,' мм']}]
+]
+};
+const topicTranslations=[
+['Отношения и проценты','Ratios and percentages'],['Рациональные числа','Rational numbers'],['Степени','Powers'],['Квадратный корень','Square roots'],['Многочлены','Polynomials'],['Линейные уравнения','Linear equations'],['Квадратные уравнения','Quadratic equations'],['Системы уравнений','Systems of equations'],['Неравенства','Inequalities'],['Рациональные уравнения','Rational equations'],['Функции','Functions'],['Арифметическая прогрессия','Arithmetic sequences'],['Геометрическая прогрессия','Geometric sequences'],['Показательные уравнения','Exponential equations'],['Логарифмы','Logarithms'],['Тригонометрические значения','Trigonometric values'],['Тригонометрические уравнения','Trigonometric equations'],['Производная','Derivative'],['Интеграл','Integral'],['Треугольники','Triangles'],['Окружность и круг','Circles'],['Координаты и векторы','Coordinates and vectors'],['Пространственная геометрия','Solid geometry'],['Вероятность','Probability'],['Статистика','Statistics']
+];
+const theoryTranslations=[
+['Процент означает одну сотую часть целого. Отношение сравнивает две величины. Скидку вычитают из исходной цены.','A percentage is one hundredth of a whole. A ratio compares two quantities. Subtract a discount from the original price.'],
+['Отрицательные числа расположены слева от нуля на числовой прямой. Произведение двух чисел одного знака положительно. Для сложения дробей нужен общий знаменатель.','Negative numbers lie to the left of zero on the number line. The product of two numbers with the same sign is positive. Use a common denominator to add fractions.'],
+['При умножении степеней с одинаковым основанием показатели складываются, при делении вычитаются. Натуральный показатель показывает число множителей.','When multiplying powers with the same base, add exponents. When dividing, subtract them. A positive integer exponent counts repeated factors.'],
+['√a — неотрицательное число, квадрат которого равен a. Подкоренное выражение должно быть неотрицательным. √(a²) = |a|.','√a is the nonnegative number whose square is a. The radicand must be nonnegative. √(a²) = |a|.'],
+['Подобные члены имеют одинаковую буквенную часть. Для их приведения складывают коэффициенты. Разложение на множители помогает решать уравнения.','Like terms have the same variable part. Combine them by adding coefficients. Factoring helps solve equations.'],
+['К обеим частям равенства можно прибавить одно число или разделить их на одно ненулевое число. Цель — выделить неизвестное.','You may add the same number to both sides or divide both sides by the same nonzero number. Isolate the unknown.'],
+['В квадратном уравнении наибольшая степень равна двум. Дискриминант определяет число действительных корней. Теорема Виета связывает сумму и произведение корней с коэффициентами.','A quadratic equation has degree two. The discriminant determines the number of real roots. Vieta’s formulas relate their sum and product to the coefficients.'],
+['Все уравнения системы должны выполняться одновременно. Для исключения переменной можно сложить уравнения или применить подстановку.','All equations in a system must hold at once. Eliminate a variable by adding equations or substituting.'],
+['При умножении или делении неравенства на отрицательное число знак меняется. Корни квадратного выражения делят числовую прямую на интервалы.','Multiplying or dividing an inequality by a negative number reverses its sign. Roots of a quadratic expression divide the number line into intervals.'],
+['Дробь равна нулю, если числитель равен нулю, а знаменатель не равен нулю. Проверяйте корни в области определения.','A fraction is zero when its numerator is zero and its denominator is nonzero. Check roots against the domain.'],
+['Функция каждому аргументу сопоставляет одно значение. Подставьте аргумент в формулу. Вершина параболы даёт экстремум квадратичной функции.','A function assigns one output to each input. Substitute the input into its formula. The vertex of a parabola gives the extremum of a quadratic function.'],
+['В арифметической прогрессии разность соседних членов постоянна. Формулы дают n-й член и сумму первых n членов.','An arithmetic sequence has a constant difference between consecutive terms. Formulas give the nth term and the sum of the first n terms.'],
+['В геометрической прогрессии каждый следующий член равен предыдущему, умноженному на q. Для формулы суммы учитывайте условие q ≠ 1.','In a geometric sequence, each term is the previous term multiplied by q. The sum formula requires q ≠ 1.'],
+['Показательная функция с положительным основанием, отличным от единицы, взаимно однозначна. При равных основаниях приравнивают показатели.','An exponential function with positive base other than one is one-to-one. For equal bases, equate the exponents.'],
+['Логарифм — действие, обратное возведению в степень. Аргумент и основание должны быть положительными, основание не равно единице. Логарифм произведения равен сумме логарифмов.','A logarithm is the inverse of exponentiation. Its argument and base must be positive, with base not equal to one. The log of a product is the sum of the logs.'],
+['На единичной окружности cos α — абсцисса, sin α — ордината. Основное тождество sin²α + cos²α = 1. Знак зависит от четверти.','On the unit circle, cos α is the x-coordinate and sin α is the y-coordinate. The identity is sin²α + cos²α = 1. Signs depend on the quadrant.'],
+['При решении тригонометрических уравнений учитывают периодичность. Используйте градусы или радианы последовательно.','Trigonometric equations require attention to periodicity. Use degrees or radians consistently.'],
+['Производная показывает скорость изменения функции и наклон касательной. Многочлен дифференцируют почленно.','A derivative measures the rate of change and the slope of the tangent. Differentiate a polynomial term by term.'],
+['Определённый интеграл равен разности значений первообразной на концах. Если график выше оси, интеграл равен площади.','A definite integral is the difference between values of an antiderivative at the endpoints. When the graph is nonnegative, it gives the area.'],
+['Сумма углов треугольника равна 180°. В прямоугольном треугольнике применяют теорему Пифагора. Соответствующие стороны подобных треугольников пропорциональны.','Triangle angles sum to 180°. Use the Pythagorean theorem for right triangles. Corresponding sides of similar triangles are proportional.'],
+['Длина окружности выражается через радиус. Площадь круга пропорциональна квадрату радиуса. Можно сохранять π в точном ответе.','Circumference is expressed using the radius. Circle area is proportional to the square of the radius. Keep π for an exact answer.'],
+['Расстояние между точками находят по разностям координат. Скалярное произведение равно сумме произведений соответствующих координат.','Find the distance between points from coordinate differences. The dot product is the sum of products of corresponding coordinates.'],
+['Объём призмы равен площади основания, умноженной на высоту. Объём пирамиды составляет треть объёма призмы с теми же основанием и высотой.','A prism’s volume is its base area times its height. A pyramid has one third the volume of a prism with the same base and height.'],
+['Для равновозможных исходов вероятность равна отношению числа благоприятных исходов к общему числу. Вероятности независимых событий перемножают.','For equally likely outcomes, probability is the number of favorable outcomes divided by the total. Multiply probabilities for independent events.'],
+['Среднее арифметическое — сумма значений, делённая на их число. Медиана описывает середину упорядоченного ряда.','The arithmetic mean is the sum divided by the number of values. The median is the middle of the ordered data.']
+];
+
+const localizedQuestions=[
+n=>{let a=100+10*n,b=200+20*n,c=900+90*n;return [
+['Найдите 20% от цены '+a+' ₸.','Find 20% of '+a+' ₸.'],
+['На товар ценой '+b+' ₸ дали скидку 15%. Найдите новую цену.','An item costs '+b+' ₸ and is discounted by 15%. Find the new price.'],
+['Цена выросла на 20%, затем снизилась на 25%. Итоговая цена '+c+' ₸. Найдите исходную цену.','A price rose 20%, then fell 25%. The final price is '+c+' ₸. Find the original price.']]},
+n=>{let a=n+2;return [
+['Вычислите: −'+a+' + '+(a+7)+'.','Evaluate −'+a+' + '+(a+7)+'.'],
+['Вычислите: (−'+a+') · 4 − (−3).','Evaluate (−'+a+') · 4 − (−3).'],
+['Вычислите: (−'+a+' + 2) · (−3) − 2('+a+' − 1).','Evaluate (−'+a+' + 2) · (−3) − 2('+a+' − 1).']]},
+n=>{let a=n+2;return [
+['Найдите '+a+'².','Find '+a+'².'],['Вычислите '+a+'³ / '+a+'².','Evaluate '+a+'³ / '+a+'².'],['Упростите и вычислите (('+a+'²)³ · '+a+'²) / '+a+'⁷.','Simplify and evaluate (('+a+'²)³ · '+a+'²) / '+a+'⁷.']]},
+n=>{let a=n+2;return [
+['Найдите √'+a*a+'.','Find √'+a*a+'.'],['Вычислите √'+(4*a*a)+' + √'+(9*a*a)+'.','Evaluate √'+(4*a*a)+' + √'+(9*a*a)+'.'],['Найдите √(16x²) − √(9x²) при x = −'+a+'.','Find √(16x²) − √(9x²) when x = −'+a+'.']]},
+n=>{let a=n+2;return [
+['При x=2 найдите значение '+a+'x + 3x.','Find '+a+'x + 3x at x=2.'],['Найдите коэффициент при x в (x + '+a+')².','Find the coefficient of x in (x + '+a+')².'],['При x='+a+' найдите (x + 3)² − (x − 3)².','Find (x + 3)² − (x − 3)² at x='+a+'.']]},
+n=>{let a=n+2;return [
+['Решите 3x + 5 = '+(3*a+5)+'.','Solve 3x + 5 = '+(3*a+5)+'.'],['Решите 5(x − 2) = 2x + '+(3*a-10)+'.','Solve 5(x − 2) = 2x + '+(3*a-10)+'.'],['Решите (3x − 6)/2 − (x + 2)/3 = '+((7*a-22)/6)+'.','Solve (3x − 6)/2 − (x + 2)/3 = '+((7*a-22)/6)+'.']]},
+n=>{let a=n+2;return [
+['Найдите меньший корень x² − '+(a+1)+'x + '+a+' = 0.','Find the smaller root of x² − '+(a+1)+'x + '+a+' = 0.'],['Найдите больший корень x² − '+(2*a+1)+'x + '+a*(a+1)+' = 0.','Find the larger root of x² − '+(2*a+1)+'x + '+a*(a+1)+' = 0.'],['Найдите сумму квадратов корней 2x² − '+6*a+'x + '+4*a*a+' = 0.','Find the sum of squares of the roots of 2x² − '+6*a+'x + '+4*a*a+' = 0.']]},
+n=>{let a=n+2;return [
+['x+y='+ (a+3)+', x−y='+ (a-3)+'. Найдите x.','x+y='+ (a+3)+', x−y='+ (a-3)+'. Find x.'],['2x+y='+ (2*a+3)+', x−y='+ (a-3)+'. Найдите y.','2x+y='+ (2*a+3)+', x−y='+ (a-3)+'. Find y.'],['x+y='+ (2*a+1)+', x²−y²='+ (2*a+1)+'. Найдите x.','x+y='+ (2*a+1)+', x²−y²='+ (2*a+1)+'. Find x.']]},
+n=>{let a=n+2;return [
+['Найдите наибольшее целое решение 2x + 3 ≤ '+(2*a+3)+'.','Find the largest integer solution of 2x + 3 ≤ '+(2*a+3)+'.'],['Сколько целых решений у (x − '+a+')(x − '+(a+4)+') ≤ 0?','How many integer solutions does (x − '+a+')(x − '+(a+4)+') ≤ 0 have?'],['Сколько целых чисел удовлетворяют (x−'+a+')(x−'+(a+6)+') < 0 и x ≥ '+(a+2)+'?','How many integers satisfy (x−'+a+')(x−'+(a+6)+') < 0 and x ≥ '+(a+2)+'?']]},
+n=>{let a=n+2;return [
+['Решите (x − '+a+')/(x + 1) = 0.','Solve (x − '+a+')/(x + 1) = 0.'],['Решите (x + 2)/(x − 1) = '+(a+2)+'/'+(a-1)+'.','Solve (x + 2)/(x − 1) = '+(a+2)+'/'+(a-1)+'.'],['Решите 1/(x−'+a+') + 1/(x+'+a+') = 0.','Solve 1/(x−'+a+') + 1/(x+'+a+') = 0.']]},
+n=>{let a=n+2;return [
+['Если f(x)=2x+'+a+', найдите f(3).','If f(x)=2x+'+a+', find f(3).'],['Найдите минимум f(x)=x²−'+2*a+'x+'+(a*a+4)+'.','Find the minimum of f(x)=x²−'+2*a+'x+'+(a*a+4)+'.'],['Если f(x)=2x+'+a+', g(x)=x², найдите f(g(2)).','If f(x)=2x+'+a+' and g(x)=x², find f(g(2)).']]},
+n=>{let a=n+2;return [
+['a₁='+a+', d=3. Найдите a₅.','a₁='+a+', d=3. Find a₅.'],['a₁='+a+', d=2. Найдите S₁₀.','a₁='+a+', d=2. Find S₁₀.'],['a₃='+(a+6)+', a₇='+(a+18)+'. Найдите S₁₀.','a₃='+(a+6)+', a₇='+(a+18)+'. Find S₁₀.']]},
+n=>{let a=n+2;return [
+['b₁='+a+', q=2. Найдите b₄.','b₁='+a+', q=2. Find b₄.'],['b₁='+a+', q=3. Найдите S₄.','b₁='+a+', q=3. Find S₄.'],['b₂='+2*a+', b₄='+8*a+', q>0. Найдите S₅.','b₂='+2*a+', b₄='+8*a+', q>0. Find S₅.']]},
+n=>{let a=n+2;return [
+['Решите 2^(x + 1) = 2^'+(a+1)+'.','Solve 2^(x + 1) = 2^'+(a+1)+'.'],['Решите 3^(2x − 1) = 3^'+(2*a-1)+'.','Solve 3^(2x − 1) = 3^'+(2*a-1)+'.'],['Решите 2^(x − '+a+') + 2^(x − '+(a+1)+') = 3.','Solve 2^(x − '+a+') + 2^(x − '+(a+1)+') = 3.']]},
+n=>{let a=n+2;return [
+['Найдите log₂(2^'+(n+1)+').','Find log₂(2^'+(n+1)+').'],['Решите log₃(x − '+a+') = 2.','Solve log₃(x − '+a+') = 2.'],['Найдите допустимый корень log₃(x − '+a+') + log₃(x + '+a+') = log₃('+3*a*a+').','Find the valid root of log₃(x − '+a+') + log₃(x + '+a+') = log₃('+3*a*a+').']]},
+n=>{let a=n+1;return [
+['Если x = '+a+' sin 30°, найдите x.','If x = '+a+' sin 30°, find x.'],['sin α = 3/5, α в I четверти. Найдите '+a+' cos α.','sin α = 3/5, α is in quadrant I. Find '+a+' cos α.'],['tan α = 2, α в I четверти. Найдите '+a+' sin(2α).','tan α = 2, α is in quadrant I. Find '+a+' sin(2α).']]},
+n=>{let a=n+1;return [
+['Сколько корней у '+a+' sin x = 0 на [0; π]?','How many roots does '+a+' sin x = 0 have on [0; π]?'],['Сколько корней у '+a+' cos x = '+a+' на [0; 4π]?','How many roots does '+a+' cos x = '+a+' have on [0; 4π]?'],['Сколько корней у '+a+' sin²x − '+a+' sin x = 0 на [0; 2π)?','How many roots does '+a+' sin²x − '+a+' sin x = 0 have on [0; 2π)?']]},
+n=>{let a=n+1;return [
+['f(x)='+a+'x². Найдите f′(1).','f(x)='+a+'x². Find f′(1).'],['f(x)=x³ + '+a+'x. Найдите f′(2).','f(x)=x³ + '+a+'x. Find f′(2).'],['Найдите ординату пересечения касательной к f(x)=x³ − '+3*a+'x² + '+3*a*a+'x при x='+ (a+1)+' с осью y.','Find the y-intercept of the tangent to f(x)=x³ − '+3*a+'x² + '+3*a*a+'x at x='+ (a+1)+'.']]},
+n=>{let a=n+1;return [
+['Вычислите ∫₀¹ '+a+' dx.','Evaluate ∫₀¹ '+a+' dx.'],['Вычислите ∫₀² '+a+'x dx.','Evaluate ∫₀² '+a+'x dx.'],['Найдите площадь фигуры, ограниченной y='+a+'x, y='+2*a+' и x=0.','Find the area bounded by y='+a+'x, y='+2*a+' and x=0.']]},
+n=>{let a=n+1;return [
+['Два угла треугольника '+(30+a)+'° и 60°. Найдите третий.','Two triangle angles are '+(30+a)+'° and 60°. Find the third.'],['Катеты прямоугольного треугольника '+3*a+' и '+4*a+' см. Найдите гипотенузу.','A right triangle has legs '+3*a+' and '+4*a+' cm. Find the hypotenuse.'],['Катеты равны '+3*a+' и '+4*a+' см. Найдите радиус вписанной окружности.','A right triangle has legs '+3*a+' and '+4*a+' cm. Find its inradius.']]},
+n=>{let a=n+1;return [
+['Радиус круга '+a+' см. Найдите S/π.','A circle has radius '+a+' cm. Find S/π.'],['Длина окружности '+6*a+'π см. Найдите радиус.','A circle has circumference '+6*a+'π cm. Find its radius.'],['Радиусы кольца '+3*a+' и '+a+' см. Найдите площадь, делённую на π.','An annulus has radii '+3*a+' and '+a+' cm. Find its area divided by π.']]},
+n=>{let a=n+1;return [
+['A('+a+'; 0), B('+a+'; 4). Найдите AB.','A('+a+'; 0), B('+a+'; 4). Find AB.'],['a=('+a+'; 2), b=(3; '+a+'). Найдите a·b.','a=('+a+'; 2), b=(3; '+a+'). Find a·b.'],['A(0; 0), B('+3*a+'; '+4*a+'), C('+6*a+'; 0). Найдите периметр ABC.','A(0; 0), B('+3*a+'; '+4*a+'), C('+6*a+'; 0). Find the perimeter of ABC.']]},
+n=>{let a=n+1;return [
+['Найдите объём куба с ребром '+a+' см.','Find the volume of a cube with edge '+a+' cm.'],['Размеры прямоугольного параллелепипеда '+a+', 2 и 3 см. Найдите объём.','A rectangular prism measures '+a+', 2 and 3 cm. Find its volume.'],['Радиусы цилиндра и конуса '+3*a+' см, высоты 2 см. Найдите разность объёмов, делённую на π.','A cylinder and cone have radius '+3*a+' cm and height 2 cm. Find the difference of their volumes divided by π.']]},
+n=>{let a=n+1,v=Math.round(10000*((2*a+1)*2*a)/((4*a+4)*(4*a+3)))/100;return [
+['В коробке '+a+' красных и '+a+' синих шаров. Какова вероятность красного?','A box contains '+a+' red and '+a+' blue balls. What is the probability of red?'],['В коробке '+a+' белых и '+2*a+' чёрных шаров. Найдите вероятность белого в процентах до сотых.','A box has '+a+' white and '+2*a+' black balls. Find the white probability as a percentage to two decimals.'],['В коробке '+(2*a+1)+' красных и '+(2*a+3)+' синих шаров. Найдите вероятность двух красных без возвращения в процентах до сотых.','A box has '+(2*a+1)+' red and '+(2*a+3)+' blue balls. Find the probability of two reds without replacement as a percentage to two decimals.']]},
+n=>{let a=n+1;return [
+['Найдите среднее чисел '+a+', '+(a+2)+', '+(a+4)+'.','Find the mean of '+a+', '+(a+2)+', '+(a+4)+'.'],['Найдите размах ряда '+a+', '+(a+1)+', '+(a+5)+', '+(a+8)+'.','Find the range of '+a+', '+(a+1)+', '+(a+5)+', '+(a+8)+'.'],['Найдите медиану ряда '+a+', '+(a+2)+', '+(a+6)+', '+(a+10)+'.','Find the median of '+a+', '+(a+2)+', '+(a+6)+', '+(a+10)+'.']]}
+];
+
+const dates=[
+[552,'Түрік қағанатының құрылуы'],[603,'Батыс Түрік қағанатының құрылуы'],[751,'Талас шайқасы'],[942,'Қарахан мемлекетінің құрылуы'],[1219,'Моңғол шапқыншылығының басталуы'],[1465,'Қазақ хандығының құрылуы (шамамен)'],[1643,'Орбұлақ шайқасы'],[1723,'Ақтабан шұбырындының басталуы'],[1731,'Әбілқайыр ханның Ресей бодандығын қабылдауға ант беруі'],[1771,'Абылайдың хан болып сайлануы'],[1822,'Сібір қырғыздары туралы жарғы'],[1824,'Орынбор қырғыздары туралы жарғы'],[1837,'Кенесары көтерілісінің басталуы'],[1841,'Кенесарының хан сайлануы'],[1856,'Жанқожа көтерілісінің басталуы'],[1867,'Жетісу мен Сырдариядағы әкімшілік реформа'],[1916,'Ұлт-азаттық көтеріліс'],[1917,'Алаш автономиясының жариялануы'],[1920,'Қазақ автономиясының құрылуы'],[1936,'Қазақ КСР-інің одақтас республика болуы'],[1954,'Тың игерудің басталуы'],[1986,'Желтоқсан оқиғасы'],[1991,'Қазақстан тәуелсіздігінің жариялануы'],[1993,'Қазақстанның алғашқы тәуелсіз Конституциясы'],[1995,'Қазақстанның қазіргі Конституциясы'],[1997,'Ақмоланың Қазақстан астанасы болуы']
+];
+function random(seed){return ()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}}
+function shuffle(arr,rand){let a=arr.slice();for(let i=a.length-1;i>0;i--){let j=Math.floor(rand()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const banks={};let serial=0;
+function add(subject,topic,level,text,answer,options,solution){const id=++serial;let opts=shuffle(options,newRandom(id));banks[subject].push({id,subject,topic,level,text,answer,options:opts,solution})}
+function newRandom(n){return random(n*117+19)}
+subjects.forEach(s=>{banks[s.id]=[];s.topics.forEach((t,i)=>t[3].forEach((f,l)=>add(s.id,i,['A','B','C'][l],f[0],f[1],f[2].split('|'),f[3])))});
+Object.entries(calc).forEach(([subject,families])=>{families.forEach(([topic,make],f)=>{let count=families.length===10?100:125;for(let n=0;n<count;n++){let [text,val,step,unit]=make(n);let f=x=>String(Math.round(x*10000)/10000).replace('.',',')+unit;let opts=[...new Set([val,val+1,val*2,val/2,val+3,val+5].map(f))].slice(0,4);let answer=f(val);add(subject,topic,['A','B','C'][Math.floor(families.indexOf(families.find(x=>x[1]===make))%3)],text,answer,opts,step)}})});
+let combos=[];for(let a=0;a<dates.length-3;a++)for(let b=a+1;b<dates.length-2;b++)for(let c=b+1;c<dates.length-1;c++)for(let d=c+1;d<dates.length;d++)combos.push([a,b,c,d]);
+shuffle(combos,random(42)).slice(0,1000).forEach((indices,i)=>{
+ let events=indices.map(k=>dates[k]),latest=i%2===1,answer=events[latest?3:0][1];
+ let year=events[latest?3:0][0],topic=year<500?0:year<1300?1:year<1600?2:year<1800?3:year<1900?4:year<1991?5:6;
+ add('history',topic,['A','B','C'][i%3],latest?'Оқиғалардың қайсысы ең кейін болды?':'Оқиғалардың қайсысы ең ерте болды?',answer,events.map(e=>e[1]),events.map(e=>e[0]+' — '+e[1]).join('; ')+' . '+(latest?'Ең кейінгі':'Ең ерте')+' оқиға: '+year+'.');
+});
+const mathSubject={id:'math',name:'Математика',ru:'Математика',en:'Mathematics',icon:'∑',spec:'https://testcenter.kz/?page_id=23376',topics:topics.map(t=>[t[0],t[2],t[3],[]])};
+subjects.unshift(mathSubject);banks.math=[];
+topics.forEach((t,i)=>t[4].forEach((make,l)=>{for(let n=0;n<[80,70,50][l];n++){let [text,val,steps,unit='']=make(n),fmt=x=>String(Math.round(x*10000)/10000).replace('.',',')+unit,answer=fmt(val),opts=[...new Set([val,val+1,val-1,val+2,val+3].map(fmt))].slice(0,4);add('math',i,['A','B','C'][l],text,answer,opts,steps.join(' '));Object.assign(banks.math[banks.math.length-1],{mathTopic:i,n})}}));
+
+const labels={
+home:['Басты бет','Главная','Home'],subjects:['Пәндер','Предметы','Subjects'],practice:['Есептер','Задачи','Practice'],plan:['Оқу жоспары','План обучения','Study plan'],mistakes:['Қателер','Ошибки','Mistakes'],cards:['Формула карточкалары','Карточки формул','Flashcards'],exam:['ҰБТ сынағы','Пробный тест','Practice test'],achievements:['Жетістіктер','Достижения','Achievements'],ranking:['Жеке рейтинг','Личный рейтинг','Personal records'],profile:['Жеке кабинет','Личный кабинет','Profile'],sources:['Дереккөздер','Источники','Sources'],platform:['ҰБТ дайындық платформасы','Платформа подготовки к ЕНТ','UNT preparation platform'],hero:['ҰБТ-ға бірге дайындалайық','Готовься к ЕНТ системно','Prepare for the UNT'],intro:['Пәнді таңда, теорияны оқы, күн сайын есеп шығар және нәтижелеріңді бақыла.','Выбери предмет, изучай теорию, решай задачи и отслеживай результаты.','Choose a subject, study theory, practice daily and track your results.'],start:['Дайындықты бастау','Начать подготовку','Start learning'],total:['Тапсырмалар','Задания','Questions'],solved:['Шешілген','Решено','Solved'],accuracy:['Дәлдік','Точность','Accuracy'],days:['Емтиханға күн','Дней до экзамена','Days to exam'],unset:['Белгіленбеген','Не задано','Not set'],choose:['Пәнді таңдаңыз','Выберите предмет','Choose a subject'],theory:['Теория','Теория','Theory'],questions:['Сұрақтар','Вопросы','Questions'],topic:['Тақырып','Тема','Topic'],all:['Барлығы','Все','All'],level:['Деңгей','Уровень','Level'],search:['Іздеу','Поиск','Search'],solution:['Шешу жолы','Решение','Solution'],explain:['Түсіндіру','Объяснить','Explain'],answer:['Жауап','Ответ','Answer'],correct:['Дұрыс','Верно','Correct'],wrong:['Қате','Ошибка','Incorrect'],next:['Келесі →','Далее →','Next →'],prev:['← Алдыңғы','← Назад','← Previous'],none:['Тапсырма табылмады','Заданий нет','No questions found'],formula:['Формулалар мен негізгі ереже','Формулы и правила','Formulas and key ideas'],video:['Бейнесабақ іздеу','Найти видеоурок','Find a video lesson'],practiceTopic:['Тақырыпты жаттықтыру','Практика по теме','Practice topic'],guide:['Оқу көмекшісі','Учебный помощник','Study helper'],helperNote:['Түсіндіру сақталған шешімге сүйенеді. Онлайн AI қосылмаған.','Объяснение использует готовое решение. Онлайн AI не подключён.','Explanations use the stored solution. Online AI is not connected.'],daily:['Күндік мақсат','Дневная цель','Daily goal'],goal:['Күндік тапсырма саны','Задач в день','Questions per day'],today:['Бүгін','Сегодня','Today'],streak:['Күндік тізбек','Серия дней','Day streak'],weak:['Қайталауға ұсыныс','Рекомендуем повторить','Suggested review'],review:['Қателерді қайталау','Повторить ошибки','Review mistakes'],empty:['Әзірге дерек жоқ. Алдымен тапсырма орындаңыз.','Пока нет данных. Решите несколько задач.','No data yet. Solve some questions first.'],planText:['Жоспар соңғы нәтижелердегі әлсіз тақырыптарға қарай жасалады.','План учитывает темы с низкой точностью.','The plan prioritizes topics with low accuracy.'],flip:['Аудару','Перевернуть','Flip'],examText:['Уақытпен жаттығу. Бұл ресми ҰБТ нұсқасының дәл көшірмесі емес.','Практика на время. Это учебный тест.','Timed practice. This is a study test.'],duration:['Уақыт, минут','Время, минут','Time, minutes'],amount:['Сұрақ саны','Число вопросов','Question count'],startTest:['Сынақты бастау','Начать тест','Start test'],finish:['Аяқтау','Завершить','Finish'],result:['Нәтиже','Результат','Result'],retry:['Жаңа сынақ','Новый тест','New test'],record:['Жеке нәтижелер','Личные результаты','Personal results'],rankNote:['Бұл құрылғыдағы жеке нәтижелер. Жалпы рейтингке сервер қажет.','Личные результаты на этом устройстве. Общий рейтинг требует сервера.','Personal records on this device. A public leaderboard requires a server.'],badgeNote:['Белгілер осы браузердегі прогреске қарай беріледі.','Значки зависят от прогресса в этом браузере.','Badges reflect progress in this browser.'],first:['Алғашқы тапсырма','Первое задание','First question'],ten:['10 тапсырма','10 заданий','10 questions'],hundred:['100 тапсырма','100 заданий','100 questions'],testBadge:['Алғашқы сынақ','Первый тест','First test'],name:['Атыңыз','Имя','Name'],date:['ҰБТ күні','Дата ЕНТ','Exam date'],save:['Сақтау','Сохранить','Save'],saved:['Сақталды','Сохранено','Saved'],local:['Профиль мен прогресс осы браузерде сақталады. Онлайн аккаунттар қосылмаған.','Профиль и прогресс хранятся в браузере. Онлайн-аккаунты не подключены.','Profile and progress are saved in this browser. Online accounts are not connected.'],sourceNote:['Сұрақтар — авторлық жаттығулар. Сандық нұсқалар үлгілерден жасалады. Жаңа пәндердің оқу мазмұны қазақ тілінде берілген.','Вопросы авторские. Числовые варианты создаются из шаблонов. Материалы новых предметов доступны на казахском.','Questions are original exercises. Numerical variants use templates. New subject content is in Kazakh.'],contentLang:['Бұл пәннің оқу материалы қазақша берілген.','Материалы этого предмета на казахском языке.','This subject’s learning content is in Kazakh.'],confirmFinish:['Сынақты аяқтайсыз ба?','Завершить тест?','Finish the test?'],back:['Артқа','Назад','Back'],show:['Көрсету','Показать','Show'],allSubjects:['Барлық пән','Все предметы','All subjects']
+};
+let lang=0;try{lang=Number(localStorage.getItem('qadam-language'))||0}catch(e){}if(![0,1,2].includes(lang))lang=0;
+const L=k=>labels[k]?labels[k][lang]:k;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const subjectName=s=>[s.name,s.ru,s.en][lang];
+const mathText=(q)=>q.localized&&lang?q.localized[lang-1]:q.subject==='math'&&lang&&q.mathTopic!==undefined?localizedQuestions[q.mathTopic](q.n)[q.level==='A'?0:q.level==='B'?1:2][lang-1]:q.text;
+const topicName=(s,i)=>s.id==='math'&&lang?topicTranslations[i][lang-1]:s.topics[i][0];
+const topicTheory=(s,i)=>s.id==='math'&&lang?theoryTranslations[i][lang-1]:s.topics[i][1];
+const all=Object.values(banks).flat(),byId=new Map(all.map(q=>[q.id,q]));
+let state={answers:{},exams:[],profile:{name:'',date:'',goal:20}};
+try{let old=JSON.parse(localStorage.getItem('qadam-portal')||'null');if(old)state={...state,...old,profile:{...state.profile,...old.profile}};else{let m=JSON.parse(localStorage.getItem('qadam-math-5000')||'null');if(m&&m.answers)banks.math.forEach((q,i)=>{if(m.answers[i+1]!==undefined)state.answers[q.id]={ok:m.answers[i+1],day:'',pick:-1}})}}catch(e){}
+function persist(){try{localStorage.setItem('qadam-portal',JSON.stringify(state));localStorage.setItem('qadam-language',String(lang))}catch(e){}}
+const day=()=>{let d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+function record(q,pick){state.answers[q.id]={ok:q.options[pick]===q.answer,day:day(),pick};persist()}
+function counts(list=all){let done=list.filter(q=>state.answers[q.id]),right=done.filter(q=>state.answers[q.id].ok).length;return {done:done.length,right,rate:done.length?Math.round(100*right/done.length):0}}
+function todayCount(){return Object.values(state.answers).filter(a=>a.day===day()).length}
+function streak(){let days=new Set(Object.values(state.answers).map(a=>a.day).filter(Boolean)),d=new Date(),n=0;function key(x){return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')}if(!days.has(key(d)))d.setDate(d.getDate()-1);while(days.has(key(d))){n++;d.setDate(d.getDate()-1)}return n}
+function remaining(){if(!state.profile.date)return L('unset');let d=new Date(state.profile.date+'T00:00:00'),today=new Date(day()+'T00:00:00');return Math.max(0,Math.round((d-today)/86400000))}
+let view='home',subject='math',topic=-1,level='all',query='',page=0,mode='practice',flashIndex=0,flipped=false,session=null,finished=null,timer=null;
+const navItems=[['home','⌂'],['subjects','▦'],['theory','▥'],['practice','▤'],['plan','◷'],['mistakes','↺'],['cards','▣'],['exam','◴'],['achievements','★'],['ranking','♜'],['profile','◎'],['sources','ⓘ']];
+function navigate(v){view=v;page=0;query='';level='all';if(v==='mistakes'){topic=-1}render();window.scrollTo({top:0,behavior:'smooth'})}
+function selectSubject(id,which='practice',idx=-1){subject=id;topic=idx;page=0;query='';level='all';navigate(which)}
+function nav(){ $('nav').innerHTML=navItems.map(([v,i])=>'<button data-nav="'+v+'" class="'+(view===v?'active':'')+'"><i>'+i+'</i>'+L(v)+'</button>').join('');$('eyebrow').textContent=L('platform');$('profileButton').textContent=L('profile');$('language').value=String(lang);document.documentElement.lang=['kk','ru','en'][lang] }
+function statsHtml(){let c=counts();return '<div class="stats">'+[[L('total'),all.length],[L('solved'),c.done],[L('accuracy'),c.done?c.rate+'%':'—'],[L('days'),remaining()]].map(([k,v])=>'<div class="stat"><b>'+v+'</b><span class="sub">'+k+'</span></div>').join('')+'</div>'}
+function bar(n){return '<div class="bar"><div style="width:'+Math.max(0,Math.min(100,n))+'%"></div></div>'}
+function subjectCards(){return '<div class="subject-grid">'+subjects.map(s=>{let c=counts(banks[s.id]);return '<article class="box subject-card"><div class="icon">'+s.icon+'</div><h3>'+subjectName(s)+'</h3><div class="sub">'+s.topics.length+' '+L('topic')+' · '+banks[s.id].length+' '+L('questions')+'</div>'+bar(c.done/banks[s.id].length*100)+'<div class="actions"><button class="soft" data-sub="'+s.id+'" data-where="practice">'+L('questions')+'</button><button class="soft" data-sub="'+s.id+'" data-where="theory">'+L('theory')+'</button></div></article>'}).join('')+'</div>'}
+function home(){let done=todayCount(),goal=state.profile.goal;return '<section class="hero"><span class="tag">Qadam · UNT</span><h1>'+L('hero')+'</h1><p>'+L('intro')+'</p><button class="primary" data-nav="subjects">'+L('start')+' →</button></section>'+statsHtml()+'<div class="feature-grid"><div class="box"><b>'+L('daily')+'</b><div class="sub">'+L('today')+' · '+done+' / '+goal+'</div>'+bar(100*done/goal)+'</div><div class="box"><b>'+L('streak')+'</b><div class="sub">'+streak()+'</div><div class="actions"><button class="soft" data-nav="plan">'+L('plan')+' →</button></div></div></div><h2 class="section-title">'+L('choose')+'</h2>'+subjectCards()}
+function getSubject(){return subjects.find(s=>s.id===subject)}
+function practiceList(){let list=view==='mistakes'?all.filter(q=>state.answers[q.id]&&!state.answers[q.id].ok):banks[subject];return list.filter(q=>(view==='mistakes'||topic<0||q.topic===topic)&&(level==='all'||q.level===level)&&(!query||(mathText(q)+' '+q.id).toLowerCase().includes(query.toLowerCase())))}
+function questionCard(q){let s=subjects.find(x=>x.id===q.subject)||subjects.find(x=>banks[x.id].includes(q));let a=state.answers[q.id];return '<article class="card" id="q'+q.id+'"><div class="meta"><span class="pill '+q.level+'">'+q.level+'</span>'+subjectName(s)+' · '+topicName(s,q.topic)+' · № '+q.id+'</div><h3>'+esc(mathText(q))+'</h3><div class="choices">'+q.options.map((o,i)=>'<button class="choice '+(a&&a.pick===i?(a.ok?'correct':'wrong'):'')+'" data-pick="'+q.id+'" data-index="'+i+'">'+String.fromCharCode(65+i)+'. '+esc(o)+'</button>').join('')+'</div><div class="actions"><button class="soft" data-reveal="'+q.id+'">'+L('solution')+'</button><button class="soft" data-help="'+q.id+'">'+L('explain')+'</button></div><div class="solution hidden" id="sol'+q.id+'"><b>'+L('answer')+': '+esc(q.answer)+'</b><p>'+esc(q.solution)+'</p></div><div class="notice hidden" id="help'+q.id+'"><b>'+L('guide')+'</b><p>'+esc(topicTheory(s,q.topic))+'</p><div class="formula">'+esc(s.topics[q.topic][2])+'</div><p>'+esc(q.solution)+'</p><div class="sub">'+L('helperNote')+'</div></div></article>'}
+function practice(){let s=getSubject(),list=practiceList(),pages=Math.max(1,Math.ceil(list.length/8));page=Math.min(page,pages-1);let side=view==='mistakes'?'':'<aside class="box sidebar"><b>'+L('topic')+'</b><div class="topics">'+[-1,...s.topics.map((_,i)=>i)].map(i=>'<button class="topic '+(topic===i?'active':'')+'" data-topic="'+i+'">'+(i<0?L('all'):topicName(s,i))+'</button>').join('')+'</div></aside>';return '<h2>'+ (view==='mistakes'?L('review'):subjectName(s))+'</h2>'+((subject!=='math'&&view!=='mistakes')?'<p class="sub">'+L('contentLang')+'</p>':'')+'<div class="workspace">'+side+'<div class="content" style="'+(side?'':'grid-column:1/-1')+'"><div class="toolbar"><input id="query" placeholder="'+L('search')+'" value="'+esc(query)+'"><select id="level"><option value="all">'+L('all')+'</option>'+['A','B','C'].map(l=>'<option value="'+l+'" '+(level===l?'selected':'')+'>'+l+'</option>').join('')+'</select></div><div class="sub">'+list.length+' '+L('questions')+'</div>'+list.slice(page*8,page*8+8).map(questionCard).join('')+(list.length?'':'<div class="box">'+L('none')+'</div>')+'<div class="pages"><button class="soft" data-page="-1" '+(page===0?'disabled':'')+'>'+L('prev')+'</button><span class="sub">'+(page+1)+' / '+pages+'</span><button class="soft" data-page="1" '+(page>=pages-1?'disabled':'')+'>'+L('next')+'</button></div></div></div>'}
+
+function subjectSelect(id='subjectSelect'){return '<select class="field" id="'+id+'">'+subjects.map(s=>'<option value="'+s.id+'" '+(subject===s.id?'selected':'')+'>'+subjectName(s)+'</option>').join('')+'</select>'}
+function theory(){let s=getSubject();if(topic<0||topic>=s.topics.length)topic=0;let t=s.topics[topic],q=banks[s.id].find(q=>q.topic===topic);return '<h2>'+subjectName(s)+' · '+L('theory')+'</h2>'+(s.id!=='math'?'<p class="sub">'+L('contentLang')+'</p>':'')+'<div class="workspace"><aside class="box sidebar"><div class="topics">'+s.topics.map((t,i)=>'<button class="topic '+(topic===i?'active':'')+'" data-topic="'+i+'">'+topicName(s,i)+'</button>').join('')+'</div></aside><article class="box"><span class="pill">'+L('topic')+'</span><h2>'+topicName(s,topic)+'</h2><p>'+topicTheory(s,topic)+'</p><h3>'+L('formula')+'</h3><div class="formula">'+esc(t[2])+'</div>'+(q?'<h3>'+L('solution')+'</h3><p>'+esc(mathText(q))+'</p><div class="solution">'+esc(q.solution)+'</div>':'')+'<div class="actions"><button class="primary" data-practice-topic="'+topic+'">'+L('practiceTopic')+'</button><a class="soft" href="https://www.youtube.com/results?search_query='+encodeURIComponent(s.name+' '+t[0]+' ҰБТ сабақ')+'" target="_blank" rel="noopener">'+L('video')+' ↗</a></div><p class="sub"><a href="'+s.spec+'" target="_blank" rel="noopener">'+L('sources')+' ↗</a></p></article></div>'}
+function plan(){let rows=subjects.flatMap(s=>s.topics.map((t,i)=>{let qs=banks[s.id].filter(q=>q.topic===i),c=counts(qs);return {s,i,...c}})).filter(x=>x.done).sort((a,b)=>a.rate-b.rate||b.done-a.done);
+ let rec=rows.length?rows.slice(0,6):subjects.slice(0,6).map(s=>({s,i:0,done:0,rate:0}));
+ return '<h2>'+L('plan')+'</h2><p class="sub">'+L('planText')+'</p><div class="box"><b>'+L('daily')+'</b><p>'+L('today')+' · '+todayCount()+' / '+state.profile.goal+'</p>'+bar(100*todayCount()/state.profile.goal)+'</div><h3 class="section-title">'+L('weak')+'</h3><div class="feature-grid">'+rec.map(x=>'<div class="box"><b>'+subjectName(x.s)+' · '+topicName(x.s,x.i)+'</b><p class="sub">'+(x.done?x.rate+'% · '+x.done+' '+L('solved'):L('unset'))+'</p><button class="soft" data-sub="'+x.s.id+'" data-where="practice" data-index="'+x.i+'">'+L('practiceTopic')+'</button></div>').join('')+'</div>'}
+function flash(){let s=getSubject();flashIndex=((flashIndex%s.topics.length)+s.topics.length)%s.topics.length;let t=s.topics[flashIndex];return '<h2>'+L('cards')+'</h2><div class="toolbar">'+subjectSelect()+'</div><div class="box flash"><div><div class="sub">'+subjectName(s)+' · '+(flashIndex+1)+' / '+s.topics.length+'</div><h3>'+topicName(s,flashIndex)+'</h3>'+(flipped?'<div class="formula">'+esc(t[2])+'</div><p class="sub">'+topicTheory(s,flashIndex)+'</p>':'')+'</div></div><div class="pages"><button class="soft" data-flash="-1">'+L('prev')+'</button><button class="primary" id="flip">'+L('flip')+'</button><button class="soft" data-flash="1">'+L('next')+'</button></div>'}
+function profile(){return '<div class="box"><h2>'+L('profile')+'</h2><p class="notice">'+L('local')+'</p><form id="profileForm"><label class="field-label" for="pName">'+L('name')+'</label><input class="field" id="pName" maxlength="60" value="'+esc(state.profile.name)+'"><label class="field-label" for="pDate">'+L('date')+'</label><input class="field" id="pDate" type="date" value="'+esc(state.profile.date)+'"><label class="field-label" for="pGoal">'+L('goal')+'</label><input class="field" id="pGoal" type="number" min="1" max="200" required value="'+state.profile.goal+'"><div class="actions" style="margin-top:16px"><button class="primary" type="submit">'+L('save')+'</button></div><p id="savedMsg" class="sub hidden">'+L('saved')+'</p></form></div>'}
+function achievements(){let c=counts(),badges=[['first',c.done>=1,'✦'],['ten',c.done>=10,'★'],['hundred',c.done>=100,'◆'],['testBadge',state.exams.length>0,'♜']];return '<h2>'+L('achievements')+'</h2><p class="sub">'+L('badgeNote')+'</p><div class="subject-grid">'+badges.map(([k,earned,icon])=>'<div class="box '+(earned?'badge-earned':'')+'"><div class="icon">'+(earned?icon:'○')+'</div><h3>'+L(k)+'</h3><span class="sub">'+(earned?L('correct'):L('unset'))+'</span></div>').join('')+'</div>'}
+function ranking(){let rows=state.exams.slice().sort((a,b)=>b.score/b.total-a.score/a.total);return '<div class="box"><h2>'+L('record')+'</h2><p class="sub">'+L('rankNote')+'</p>'+(rows.length?rows.map((r,i)=>'<div class="pages"><b>#'+(i+1)+' · '+esc(r.date)+'</b><span>'+r.score+' / '+r.total+'</span></div>').join(''):'<p>'+L('empty')+'</p>')+'</div>'}
+function sources(){return '<div class="box"><h2>'+L('sources')+'</h2><p class="notice">'+L('sourceNote')+'</p><ul>'+subjects.map(s=>'<li style="margin:13px 0"><a href="'+s.spec+'" target="_blank" rel="noopener">'+subjectName(s)+' · ҰТО ↗</a></li>').join('')+'</ul><a href="https://testcenter.kz/?page_id=23376" target="_blank" rel="noopener">ҰТО · '+L('sources')+' ↗</a></div>'}
+function exam(){
+ if(session){let q=session.qs[session.index];return '<div class="box"><div class="pages"><span class="sub">'+(session.index+1)+' / '+session.qs.length+'</span><span class="timer" id="timer"></span></div>'+bar(100*session.index/session.qs.length)+'<h3>'+esc(mathText(q))+'</h3><div class="choices">'+q.options.map((o,i)=>'<button class="choice '+(session.picks[session.index]===i?'correct':'')+'" data-expick="'+i+'">'+String.fromCharCode(65+i)+'. '+esc(o)+'</button>').join('')+'</div><div class="actions"><button class="primary" id="examNext" '+(session.picks[session.index]===undefined?'disabled':'')+'>'+L('next')+'</button><button class="soft" id="examFinish">'+L('finish')+'</button></div></div>'}
+ if(finished){let f=finished;return '<div class="box"><h2>'+L('result')+' · '+f.score+' / '+f.qs.length+'</h2><button class="soft" id="examReset">'+L('retry')+'</button></div>'+f.qs.map((q,i)=>'<div class="card"><div class="meta">'+(q.options[f.picks[i]]===q.answer?L('correct'):L('wrong'))+'</div><h3>'+esc(mathText(q))+'</h3><div class="solution">'+L('answer')+': '+esc(q.answer)+'<p>'+esc(q.solution)+'</p></div></div>').join('')}
+ return '<div class="box"><h2>'+L('exam')+'</h2><p class="sub">'+L('examText')+'</p><form id="examForm"><label class="field-label">'+L('choose')+'</label><select class="field" id="examSubject"><option value="all">'+L('allSubjects')+'</option>'+subjects.map(s=>'<option value="'+s.id+'">'+subjectName(s)+'</option>').join('')+'</select><label class="field-label">'+L('amount')+'</label><select class="field" id="examAmount"><option>20</option><option>40</option></select><label class="field-label">'+L('duration')+'</label><input class="field" id="examMinutes" type="number" min="1" max="180" value="40" required><div class="actions" style="margin-top:15px"><button class="primary">'+L('startTest')+'</button></div></form></div>'
+}
+function startExam(){let id=$('examSubject').value,pool=id==='all'?all:banks[id],amount=+$('examAmount').value,minutes=+$('examMinutes').value;session={qs:shuffle(pool,random(Date.now()>>>0)).slice(0,amount),index:0,picks:[],end:Date.now()+minutes*60000};finished=null;render();startTimer()}
+function startTimer(){if(timer)clearInterval(timer);tick();timer=setInterval(tick,1000)}
+function tick(){if(!session)return;let left=Math.max(0,Math.ceil((session.end-Date.now())/1000));if(!left){finishExam();return}let el=$('timer');if(el)el.textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0')}
+function finishExam(){if(!session)return;clearInterval(timer);timer=null;let s=session,score=0;s.qs.forEach((q,i)=>{let pick=s.picks[i];if(pick!==undefined){record(q,pick);if(q.options[pick]===q.answer)score++}});state.exams.push({date:day(),score,total:s.qs.length});persist();finished={...s,score};session=null;if(view==='exam')render()}
+function render(){nav();let html=view==='home'?home():view==='subjects'?'<h2>'+L('choose')+'</h2>'+subjectCards():view==='practice'||view==='mistakes'?practice():view==='theory'?theory():view==='plan'?plan():view==='cards'?flash():view==='profile'?profile():view==='achievements'?achievements():view==='ranking'?ranking():view==='sources'?sources():view==='exam'?exam():'';$('screen').innerHTML=html;
+ if($('query'))$('query').oninput=e=>{let pos=e.target.selectionStart;query=e.target.value;page=0;render();let el=$('query');el.focus();el.setSelectionRange(pos,pos)};
+ if($('level'))$('level').onchange=e=>{level=e.target.value;page=0;render()};
+ if($('subjectSelect'))$('subjectSelect').onchange=e=>{subject=e.target.value;flashIndex=0;flipped=false;render()};
+ if($('flip'))$('flip').onclick=()=>{flipped=!flipped;render()};
+ if($('profileForm'))$('profileForm').onsubmit=e=>{e.preventDefault();state.profile={name:$('pName').value.trim(),date:$('pDate').value,goal:Math.max(1,Math.min(200,+$('pGoal').value))};persist();$('savedMsg').classList.remove('hidden')};
+ if($('examForm'))$('examForm').onsubmit=e=>{e.preventDefault();startExam()};
+ if($('examNext'))$('examNext').onclick=()=>{if(session.picks[session.index]===undefined)return;session.index++;if(session.index>=session.qs.length)finishExam();else{render();tick()}};
+ if($('examFinish'))$('examFinish').onclick=()=>{if(window.confirm(L('confirmFinish')))finishExam()};
+ if($('examReset'))$('examReset').onclick=()=>{finished=null;render()};
+ if(view==='exam'&&session)tick();
+}
+document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;let d=b.dataset;
+ if(d.nav){navigate(d.nav);return}
+ if(d.sub){selectSubject(d.sub,d.where,d.index===undefined?-1:+d.index);return}
+ if(d.topic!==undefined){topic=+d.topic;page=0;render();return}
+ if(d.practiceTopic!==undefined){selectSubject(subject,'practice',+d.practiceTopic);return}
+ if(d.page){page=Math.max(0,page+Number(d.page));render();$('screen').scrollIntoView({behavior:'smooth'});return}
+ if(d.pick){let q=byId.get(+d.pick);record(q,+d.index);let card=$('q'+q.id);card.querySelectorAll('.choice').forEach((x,i)=>{x.classList.remove('correct','wrong');if(i===+d.index)x.classList.add(q.options[i]===q.answer?'correct':'wrong')});$('sol'+q.id).classList.remove('hidden');return}
+ if(d.reveal){$('sol'+d.reveal).classList.toggle('hidden');return}
+ if(d.help){$('help'+d.help).classList.toggle('hidden');return}
+ if(d.flash){flashIndex+=+d.flash;flipped=false;render();return}
+ if(d.expick!==undefined&&session){session.picks[session.index]=+d.expick;render();return}
+});
+$('profileButton').onclick=()=>navigate('profile');
+$('language').onchange=e=>{lang=+e.target.value;persist();render()};
+render();
+
+</script>
+<style>
+body.dark{background:#151a2a;color:#e5e9f7}body.dark .side,body.dark .box,body.dark .card,body.dark .stat{background:#222a3e;border-color:#35405a}body.dark .sub,body.dark .meta,body.dark .eyebrow,body.dark .footer{color:#aab6cf}body.dark .nav button,body.dark .topic{color:#c0cbe0}body.dark .nav button.active,body.dark .topic.active{background:#38315e;color:#ded5ff}body.dark .choice,body.dark .field,body.dark .toolbar input,body.dark .toolbar select{background:#293249;color:#e5e9f7;border-color:#45516d}body.dark .solution,body.dark .notice,body.dark .formula,body.dark .soft{background:#353052;color:#e1d9ff}body.dark a,body.dark .stat b,body.dark .timer{color:#bcaaff}body.dark .choice.correct{background:#174a39}body.dark .choice.wrong{background:#612d3c}.week-chart{display:grid;grid-template-columns:repeat(7,1fr);gap:9px;align-items:end;margin:18px 0}.week-col{display:grid;gap:5px;text-align:center;font-size:12px;min-width:0}.week-track{height:150px;display:flex;align-items:end;background:#e8e4fa;border-radius:9px;overflow:hidden}.week-track div{background:#6650d4;width:100%;border-radius:8px 8px 0 0}.diagram-stage{width:100%;min-height:220px;display:grid;place-items:center;background:#f2efff;border-radius:14px;color:#332575}.diagram-stage svg{width:min(100%,440px);height:220px}.diagram-controls{display:grid;gap:12px;margin:15px 0}.diagram-controls input{width:100%}.diagram-controls label{font-size:14px;font-weight:600}.session-options{display:grid;gap:8px;margin:12px 0}.session-options .choice{width:100%}.quality-tag{background:#dff2e9;color:#16664d}.ex-table{width:100%;border-collapse:collapse}.ex-table td,.ex-table th{padding:9px;border-bottom:1px solid #a1a9bc;text-align:left}.report-print{display:none}
+@media print{.side,.top,.footer,.no-print{display:none!important}.layout,.main{display:block;padding:0}.box,.card{border:1px solid #aaa;break-inside:avoid}.report-print{display:block}}
+</style>
+<script>
+subjects.filter(s=>s.id!=='math').forEach(s=>banks[s.id].slice(0,s.topics.length*3).forEach(q=>q.quality=true));
+
+const qualityData=[
+['math',0,'B','Баға 20% төмендеп, кейін 25% өсті. Бастапқы бағамен салыстырғанда соңғы баға қандай?','Өзгермейді',['5% өседі','5% кемиді','45% өседі'],'0,8 × 1,25 = 1. Пайыздар әртүрлі негізден есептеледі.'],
+['math',6,'B','x²−7x+10=0 теңдеуінің түбірлерінің қосындысы?','7',['−7','10','−10'],'Виет бойынша x₁+x₂=−b/a=7.'],
+['math',8,'C','(x−2)(x+3)>0 теңсіздігінің шешімі?','x<−3 немесе x>2',['−3<x<2','x>−3','x<2'],'Көбейтінді екі көбейткіштің таңбалары бірдей болғанда оң.'],
+['math',11,'B','a₁=4, d=3 арифметикалық прогрессияның алғашқы 5 мүшесінің қосындысы?','50',['35','40','60'],'a₅=4+4·3=16. S₅=5(4+16)/2=50.'],
+['math',17,'C','f(x)=x²−4x функциясының x=3 нүктесіндегі жанамасының көлбеулігі?','2',['3','−2','6'],'f′(x)=2x−4, f′(3)=2.'],
+['math',23,'C','Әділ тиын екі рет лақтырылды. Кемінде бір елтаңба түсу ықтималдығы?','3/4',['1/2','1/4','1/3'],'Қарсы оқиға — екі рет те сан түсуі, ықтималдығы 1/4. 1−1/4=3/4.'],
+['physics',0,'B','Автокөлік 60 км жолды 30 км/сағ, кейін 60 км жолды 60 км/сағ жылдамдықпен өтті. Орташа жылдамдық?','40 км/сағ',['45 км/сағ','50 км/сағ','30 км/сағ'],'t=60/30+60/60=3 сағ. vорт=120/3=40 км/сағ.'],
+['physics',1,'B','Массасы 5 кг денеге 20 Н күш және қарсы бағытта 5 Н үйкеліс күші әсер етеді. Үдеу?','3 м/с²',['4 м/с²','5 м/с²','1 м/с²'],'Fқ=20−5=15 Н. a=15/5=3 м/с².'],
+['physics',2,'C','Дене 20 м биіктіктен тыныштықтан құлайды. g=10 м/с², кедергі жоқ. Жерге жетердегі жылдамдық?','20 м/с',['10 м/с','40 м/с','200 м/с'],'mgh=mv²/2, v=√(2gh)=√400=20 м/с.'],
+['physics',4,'B','6 Ом және 3 Ом резисторлар параллель жалғанған. Жалпы кедергі?','2 Ом',['9 Ом','3 Ом','4,5 Ом'],'1/R=1/6+1/3=1/2, сондықтан R=2 Ом.'],
+['physics',6,'C','Жинағыш линзаның фокус аралығы 12 см. Зат линзадан 36 см жерде. Нақты кескін қашықтығы?','18 см',['24 см','12 см','48 см'],'1/f=1/12−1/36=2/36, f=18 см.'],
+['physics',3,'B','2 кг суды 10°C-қа қыздыруға қанша жылу керек? c=4200 Дж/(кг·°C).','84 кДж',['8,4 кДж','42 кДж','840 кДж'],'Q=cmΔT=4200·2·10=84000 Дж=84 кДж.'],
+['chemistry',3,'B','9 г су (M=18 г/моль) және 22 г CO₂ (M=44 г/моль) зат мөлшерлерінің қатынасы?','1:1',['1:2','2:1','1:4'],'9/18=0,5 моль, 22/44=0,5 моль.'],
+['chemistry',4,'C','4 г H₂ (M=2) толық жанғанда қанша су түзіледі? O₂ артық, M(H₂O)=18 г/моль.','36 г',['18 г','32 г','72 г'],'n(H₂)=2 моль. 2H₂+O₂→2H₂O, n(H₂O)=2 моль, m=36 г.'],
+['chemistry',5,'B','200 г 10% ерітіндіге 50 г су қосылды. Жаңа массалық үлес?','8%',['10%','12,5%','5%'],'Еріген зат 20 г, жалпы масса 250 г. w=20/250·100%=8%.'],
+['chemistry',0,'B','Al³⁺ ионында Z=13. Электрон саны?','10',['13','16','3'],'Бейтарап Al атомында 13 электрон, 3 электрон жоғалтқанда 10 қалады.'],
+['chemistry',6,'B','Cu²⁺ ионы Cu⁰ күйіне өткенде неше электрон қабылдайды?','2',['1','3','4'],'Cu²⁺+2e⁻→Cu⁰. Бұл тотықсыздану.'],
+['chemistry',7,'B','Пропанның формуласы қандай?','C₃H₈',['C₃H₆','C₃H₄','C₂H₆'],'Алкандар CₙH₂ₙ₊₂: n=3 болса H=8.'],
+['biology',1,'B','Толық доминанттылықта Aa×aa будандастыруының фенотиптік қатынасы?','1:1',['3:1','1:2:1','9:3:3:1'],'Гаметалар A, a және a. Ұрпақтың жартысы Aa, жартысы aa.'],
+['biology',1,'C','Aa×Aa кезінде рецессивті фенотип ықтималдығы қандай? Толық доминанттылық.','25%',['50%','75%','100%'],'Генотиптер AA, Aa, Aa, aa. Рецессивтісі тек aa.'],
+['biology',5,'C','Өндірушілерде 20000 кДж энергия бар. Әр деңгейге 10% өтсе, екінші тұтынушыға қанша өтеді?','200 кДж',['2000 кДж','20 кДж','18000 кДж'],'20000·0,1·0,1=200 кДж.'],
+['biology',0,'B','Мембраналы ядросы жоқ, бірақ ДНҚ мен рибосомасы бар жасуша қайсы?','Прокариот',['Эукариот','Өсімдік жасушасы','Жануар жасушасы'],'Прокариотта мембранамен қоршалған ядро болмайды.'],
+['biology',6,'B','Диплоидты жасушада 2n=16. Қалыпты мейоздан кейін гаметада неше хромосома?','8',['16','32','4'],'Мейоз хромосома санын екі есе азайтады: n=8.'],
+['biology',4,'B','Өсімдікте су мен минералды заттарды негізінен қай ұлпа тасымалдайды?','Ксилема',['Флоэма','Эпидерма','Камбий'],'Ксилема су мен минералдарды тамырдан жоғары өткізеді.'],
+['history',2,'B','Қазақ хандығының құрылуымен байланысты тұлғалар жұбы?','Керей мен Жәнібек',['Тәуке мен Абылай','Есім мен Қасым','Кенесары мен Наурызбай'],'Хандықтың негізін Керей мен Жәнібек қалады.'],
+['history',4,'B','1822 жылғы жарғыны 1837 жылы басталған қозғалыспен салыстырғанда қайсысы бұрын?','1822 жылғы жарғы',['Кенесары қозғалысы','Екеуі бір жылы','Анықтау мүмкін емес'],'1822 < 1837, айырмасы 15 жыл.'],
+['history',6,'B','Қазақстан тәуелсіздігі туралы конституциялық заң қашан қабылданды?','16 желтоқсан 1991',['30 тамыз 1995','25 қазан 1990','15 қараша 1993'],'Тәуелсіздік туралы заң 1991 жылғы 16 желтоқсанда қабылданды.'],
+['history',5,'B','Алаш автономиясы жарияланған жыл?','1917',['1920','1936','1986'],'Алаш автономиясы 1917 жылы жарияланды.'],
+['history',3,'B','1723 жылғы «Ақтабан шұбырынды» оқиғасының негізгі себебі?','Жоңғар шапқыншылығы',['Ұлы Жібек жолының ашылуы','Тың игеру','1822 жылғы реформа'],'Жоңғар шапқыншылығы халықтың жаппай босуына әкелді.'],
+['history',6,'B','1993 және 1995 жылдардағы Конституциялар туралы дұрыс тұжырым?','1993 жылғысы бұрын қабылданды',['1995 жылғысы бұрын','Екеуі бір жылда','1993 жылы Конституция болмады'],'1993 жылғы алғашқы тәуелсіз Қазақстан Конституциясы кейін 1995 жылғы Конституциямен ауысты.'],
+['geography',0,'B','1:300 000 масштабында картадағы 4 см нақты қанша?','12 км',['1,2 км','120 км','3 км'],'1 см=3 км, 4·3=12 км.'],
+['geography',5,'B','Қалада 240 мың, ауылда 160 мың адам тұрады. Қала халқының үлесі?','60%',['40%','66,7%','80%'],'240/(240+160)·100%=60%.'],
+['geography',2,'B','Үш күннің орташа температурасы 2°C, 5°C, 8°C. Орташа мән?','5°C',['4°C','6°C','15°C'],'(2+5+8)/3=5°C.'],
+['geography',1,'B','Жер сілкінісін тіркейтін құрал?','Сейсмограф',['Барометр','Гигрометр','Анемометр'],'Сейсмограф жер тербелістерін тіркейді.'],
+['geography',5,'B','Халық саны 100000, аумақ 2000 км². Тығыздық?','50 адам/км²',['20 адам/км²','500 адам/км²','200 адам/км²'],'D=N/S=100000/2000=50 адам/км².'],
+['geography',7,'B','Қазақстанда солтүстіктен оңтүстікке табиғат зоналарының жалпы реті?','Дала → шөлейт → шөл',['Шөл → дала → шөлейт','Тундра → тайга → шөл','Шөлейт → орман → тундра'],'Жылу мен ылғал арақатынасы зоналардың ауысуына әсер етеді.']
+];
+qualityData.forEach(([s,t,l,text,a,wrong,solution])=>{add(s,t,l,text,a,[a,...wrong],solution);let q=banks[s][banks[s].length-1];q.quality=true;all.push(q);byId.set(q.id,q)});
+
+const qualityMathLang=[
+['Цена снизилась на 20%, затем выросла на 25%. Как изменилась исходная цена?','A price fell by 20% then rose by 25%. How does it compare with the original?'],
+['Найдите сумму корней x²−7x+10=0.','Find the sum of roots of x²−7x+10=0.'],
+['Решите (x−2)(x+3)>0.','Solve (x−2)(x+3)>0.'],
+['Найдите сумму первых 5 членов арифметической прогрессии a₁=4, d=3.','Find the sum of the first 5 terms of the arithmetic sequence a₁=4, d=3.'],
+['Найдите наклон касательной к f(x)=x²−4x при x=3.','Find the tangent slope of f(x)=x²−4x at x=3.'],
+['Монету бросили дважды. Найдите вероятность хотя бы одного герба.','A fair coin is tossed twice. Find the probability of at least one head.']
+];
+banks.math.filter(q=>q.quality).forEach((q,i)=>q.localized=qualityMathLang[i]);
+
+const bookLists=["https://testcenter.kz/wp-content/uploads/2026/11/%D0%A4%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0-%D0%B1%D0%BE%D0%B9%D1%8B%D0%BD%D1%88%D0%B0-%D0%BE%D2%9B%D1%83%D0%BB%D1%8B%D2%9B%D1%82%D0%B0%D1%80%D0%B4%D1%8B%D2%A3-%D1%82%D1%96%D0%B7%D1%96%D0%BC%D1%96_%D0%BA%D0%B0%D0%B7.pdf","https://testcenter.kz/wp-content/uploads/2026/11/%D0%A5%D0%B8%D0%BC%D0%B8%D1%8F-%D0%BF%D3%99%D0%BD%D1%96-%D0%B1%D0%BE%D0%B9%D1%8B%D0%BD%D1%88%D0%B0-%D0%BE%D2%9B%D1%83%D0%BB%D1%8B%D2%9B%D1%82%D0%B0%D1%80%D0%B4%D1%8B%D2%A3-%D1%82%D1%96%D0%B7%D1%96%D0%BC%D1%96_%D0%BA%D0%B0%D0%B7.pdf","https://testcenter.kz/wp-content/uploads/2026/12/%D0%91%D0%B8%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F-%D0%B1%D0%BE%D0%B9%D1%8B%D0%BD%D1%88%D0%B0-%D0%BE%D2%9B%D1%83%D0%BB%D1%8B%D2%9B%D1%82%D0%B0%D1%80%D0%B4%D1%8B%D2%A3-%D1%82%D1%96%D0%B7%D1%96%D0%BC%D1%96_%D0%BA%D0%B0%D0%B7-1.pdf","https://testcenter.kz/wp-content/uploads/2025/06/%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B%D1%81%D1%82%D0%B0%D0%BD-%D1%82%D0%B0%D1%80%D0%B8%D1%85%D1%8B-2.pdf","https://testcenter.kz/wp-content/uploads/2025/06/%D0%93%D0%B5%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%8F-1.pdf","https://testcenter.kz/wp-content/uploads/2026/11/%D0%9C%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%D0%BB%D1%8B%D2%9B-%D1%81%D0%B0%D1%83%D0%B0%D1%82%D1%82%D1%8B%D0%BB%D1%8B%D2%9B-%D0%B6%D3%99%D0%BD%D0%B5-%D0%9C%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0-%D0%B1%D0%BE%D0%B9%D1%8B%D0%BD%D1%88%D0%B0-%D0%BE%D2%9B%D1%83%D0%BB%D1%8B%D2%9B%D1%82%D0%B0%D1%80%D0%B4%D1%8B%D2%A3-%D1%82%D1%96%D0%B7%D1%96%D0%BC%D1%96_%D0%BA%D0%B0%D0%B7.pdf"];
+const bookById={physics:bookLists[0],chemistry:bookLists[1],biology:bookLists[2],history:bookLists[3],geography:bookLists[4],math:bookLists[5]};
+Object.assign(labels,{
+ diagnostic:['Диагностика','Диагностика','Diagnostic'],review:['Аралық қайталау','Интервальное повторение','Spaced review'],weekly:['Апталық есеп','Недельный отчёт','Weekly report'],diagrams:['Интерактивті сызбалар','Интерактивные схемы','Interactive diagrams'],challenge:['Күндік челлендж','Дневной челлендж','Daily challenge'],parent:['Ата-анаға есеп','Отчёт для родителей','Parent report'],full:['Толық ҰБТ үлгісі','Полный пробный ЕНТ','Full UNT practice'],dark:['Қараңғы режим','Тёмная тема','Dark mode'],light:['Жарық режим','Светлая тема','Light mode'],begin:['Бастау','Начать','Start'],due:['Бүгін қайталау','Повторить сегодня','Due today'],daysLabel:['Күн','День','Day'],attempts:['Жауап саны','Ответы','Attempts'],report:['Есепті басып шығару','Печать отчёта','Print report'],profilePair:['Бейіндік пәндер жұбы','Пара профильных предметов','Profile subject pair'],continue:['Жалғастыру','Продолжить','Continue'],finishTest:['Сынақты аяқтау','Завершить тест','Finish test'],chooseTwo:['Екі дұрыс жұпты таңдаңыз','Выберите две верные пары','Choose two correct pairs'],match:['Сәйкестікті анықтаңыз','Установите соответствие','Match the pairs'],single:['Бір жауап','Один ответ','Single answer'],context:['Мәтінге негізделген','По контексту','Context question'],multi:['Бірнеше жауап','Несколько ответов','Multiple answers'],quality:['Таңдаулы тапсырма','Отобранная задача','Curated question'],book:['ҰТО ұсынған оқулықтар тізімі','Список учебников НЦТ','NCT textbook list'],bookNote:['Бұл сілтеме тақырыпты қайталауға арналған. Тапсырмалар авторлық, оқулық беттерімен сәйкестігі тексерілмеген.','Ссылка для повторения темы. Задания авторские, страницы учебников не сверены.','For further study. Exercises are original and textbook page matches are unverified.'],reason:['Жауапты талдау','Разбор ответа','Answer review'],selected:['Таңдағаныңыз','Ваш ответ','Your answer'],resultBreak:['Тақырыптар бойынша нәтиже','Результат по темам','Results by topic'],noHistory:['Апталық тарих әлі жоқ. Жаңа жауаптардан бастап есептеледі.','История начнётся с новых ответов.','Weekly history starts with new answers.'],simulation:['Жаттығу моделі. Сұрақтар авторлық, балл есептеу үлгілік.','Учебная модель. Вопросы авторские, баллы ориентировочные.','Practice model with original questions and approximate scoring.']
+});
+navItems.splice(4,0,['diagnostic','◉'],['review','↻'],['challenge','⚡']);
+navItems.push(['full','◴'],['diagrams','◇'],['weekly','▥'],['parent','▧']);
+const extraViews=new Set(['diagnostic','review','challenge','weekly','diagrams','parent','full']);
+let extraState={schedule:{},events:[],dark:false};try{let s=JSON.parse(localStorage.getItem('qadam-study-tools')||'null');if(s)extraState={...extraState,...s}}catch(e){}
+function saveExtra(){try{localStorage.setItem('qadam-study-tools',JSON.stringify(extraState))}catch(e){}}
+function afterDays(n){let d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+const originalRecord=record;
+record=function(q,pick){
+ originalRecord(q,pick);let ok=q.options[pick]===q.answer,prev=extraState.schedule[q.id],stage=0;
+ if(ok&&prev&&prev.due<=day())stage=Math.min(3,prev.stage+1);else if(ok&&prev)stage=prev.stage;
+ const intervals=[1,3,7,14];
+ extraState.schedule[q.id]={stage,due:ok&&prev&&prev.due>day()?prev.due:afterDays(intervals[stage])};
+ extraState.events.push({day:day(),ok,subject:q.subject,topic:q.topic,id:q.id});if(extraState.events.length>10000)extraState.events=extraState.events.slice(-10000);saveExtra();
+};
+const originalQuestionCard=questionCard;
+questionCard=function(q){let html=originalQuestionCard(q);if(q.quality)html=html.replace('<div class="meta">','<div class="meta"><span class="pill quality-tag">'+L('quality')+'</span>');return html};
+const originalTheory=theory;
+theory=function(){let s=getSubject();return originalTheory()+'<div class="box" style="margin-top:15px"><b>'+L('book')+'</b><p><a href="'+bookById[s.id]+'" target="_blank" rel="noopener">'+subjectName(s)+' ↗</a></p><p class="sub">'+L('bookNote')+'</p><button class="soft" data-diagram="'+s.id+'">'+L('diagrams')+'</button></div>'};
+const originalSources=sources;
+sources=function(){return originalSources()+'<div class="box" style="margin-top:15px"><h2>'+L('book')+'</h2><p class="sub">'+L('bookNote')+'</p>'+subjects.map(s=>'<p><a href="'+bookById[s.id]+'" target="_blank" rel="noopener">'+subjectName(s)+' ↗</a></p>').join('')+'<a href="https://testcenter.kz/?page_id=23360" target="_blank" rel="noopener">'+L('full')+' · ҰТО ↗</a></div>'};
+document.addEventListener('click',e=>{
+ let b=e.target.closest('[data-pick]');if(!b)return;
+ let q=byId.get(+b.dataset.pick),pick=+b.dataset.index,card=$('q'+q.id);if(!card)return;
+ let old=card.querySelector('.answer-review');if(old)old.remove();
+ if(q.options[pick]!==q.answer){let box=document.createElement('div');box.className='notice answer-review';box.innerHTML='<b>'+L('reason')+'</b><p>'+L('selected')+': '+esc(q.options[pick])+' · '+L('answer')+': '+esc(q.answer)+'</p><p>'+esc(q.solution)+'</p>';card.appendChild(box)}
+});
+const originalRender=render;
+let activeExtra={},extraResults={},diagramSubject='physics';
+function startExtra(kind,items,minutes=0){activeExtra[kind]={items,index:0,picks:[],end:minutes?Date.now()+minutes*60000:0};delete extraResults[kind];render()}
+function singleItem(q,context=''){return {kind:context?'context':'single',q,context,options:q.options,answer:q.answer,points:1}}
+function finishExtra(kind){let s=activeExtra[kind];if(!s)return;let score=0,max=0,rows=[];
+ s.items.forEach((it,i)=>{let pick=s.picks[i],earned=0;
+ if(it.kind==='match'){earned=it.answers.reduce((a,v,j)=>a+(pick&&pick[j]===v?1:0),0)}
+ else if(it.kind==='multi'){let chosen=Array.isArray(pick)?pick:[];let right=chosen.filter(k=>it.answers.includes(k)).length;let wrong=chosen.length-right;earned=wrong?0:right}
+ else {earned=pick!==undefined&&it.options[pick]===it.answer?1:0;if(it.q&&pick!==undefined)record(it.q,pick)}
+ score+=earned;max+=it.points;rows.push({it,pick,earned})});
+ extraResults[kind]={score,max,rows};if(kind==='full'){state.exams.push({date:day(),score,total:max});persist()}delete activeExtra[kind];if(view===kind)render();
+}
+function diagnosticItems(){let out=[];subjects.forEach((s,i)=>{let pool=banks[s.id].filter(q=>q.quality),picked=shuffle(pool,random(81+i)).slice(0,4);let more=shuffle(banks[s.id].filter(q=>!q.quality),random(100+i));for(let q of more){if(!picked.some(x=>x.topic===q.topic)){picked.push(q);break}}if(picked.length<5){let fallback=more.find(q=>!picked.includes(q));if(fallback)picked.push(fallback)}out.push(...picked.map(q=>singleItem(q)))});return shuffle(out,random(12))}
+function reviewItems(){let due=Object.entries(extraState.schedule).filter(([id,r])=>r.due<=day()&&byId.has(+id)).sort((a,b)=>a[1].due.localeCompare(b[1].due));return due.slice(0,50).map(([id])=>singleItem(byId.get(+id)))}
+function challengeItems(){let seed=Number(day().replaceAll('-','')),out=[];subjects.forEach((s,i)=>{let pool=banks[s.id].filter(q=>q.quality);out.push(...shuffle(pool,random(seed+i)).slice(0,i<4?2:1).map(q=>singleItem(q)))});return shuffle(out,random(seed))}
+function sessionView(kind){let s=activeExtra[kind],r=extraResults[kind];
+ if(s){let it=s.items[s.index],pick=s.picks[s.index],title=L(kind),html='<div class="box"><div class="pages"><b>'+title+' · '+(s.index+1)+' / '+s.items.length+'</b>'+(s.end?'<span class="timer" id="extraTimer"></span>':'')+'</div>'+bar(100*s.index/s.items.length);
+ if(it.context)html+='<div class="notice">'+esc(it.context)+'</div>';
+ html+='<div class="meta">'+L(it.kind==='single'?'single':it.kind)+'</div><h3>'+esc(it.text||mathText(it.q))+'</h3><div class="session-options">';
+ if(it.kind==='match'){html+=it.prompts.map((p,j)=>'<label>'+esc(p)+'<select class="field extraMatch" data-row="'+j+'"><option value="">—</option>'+it.options.map((o,k)=>'<option value="'+k+'" '+(pick&&pick[j]===k?'selected':'')+'>'+esc(o)+'</option>').join('')+'</select></label>').join('')}
+ else {html+=it.options.map((o,i)=>'<button class="choice '+((it.kind==='multi'?Array.isArray(pick)&&pick.includes(i):pick===i)?'selected':'')+'" data-extra-pick="'+i+'">'+String.fromCharCode(65+i)+'. '+esc(o)+'</button>').join('')}
+ html+='</div><div class="actions"><button class="primary" id="extraNext" '+(pick===undefined||(it.kind==='multi'&&pick.length!==2)||(it.kind==='match'&&(!pick||pick.length!==2||pick.some(x=>x===null)))?'disabled':'')+'>'+L('next')+'</button><button class="soft" id="extraFinish">'+L('finishTest')+'</button></div></div>';return html}
+ if(r){let breakdown={};r.rows.forEach(({it,earned})=>{if(!it.q)return;let q=it.q,k=q.subject+':'+q.topic;if(!breakdown[k])breakdown[k]={q,earned:0,total:0};breakdown[k].earned+=earned;breakdown[k].total++});
+ let weak=Object.values(breakdown).sort((a,b)=>a.earned/a.total-b.earned/b.total).slice(0,6);
+ return '<div class="box"><h2>'+L('result')+' · '+r.score+' / '+r.max+'</h2><button class="soft" id="extraReset">'+L('retry')+'</button><h3>'+L('resultBreak')+'</h3>'+weak.map(x=>{let sub=subjects.find(s=>s.id===x.q.subject);return '<div class="pages"><span>'+subjectName(sub)+' · '+topicName(sub,x.q.topic)+'</span><button class="soft" data-sub="'+sub.id+'" data-where="practice" data-index="'+x.q.topic+'">'+x.earned+'/'+x.total+' →</button></div>'}).join('')+'</div>'+r.rows.map(({it,earned})=>'<div class="card"><span class="pill">'+earned+' / '+it.points+'</span><h3>'+esc(it.text||mathText(it.q))+'</h3><div class="solution">'+esc(it.solution||(it.q&&it.q.solution)||'')+'</div></div>').join('')}
+ let desc=kind==='diagnostic'?['30 сұрақ арқылы пәндер бойынша бастапқы деңгейді бағалаңыз.','Оцените исходный уровень по 30 вопросам.','Estimate your starting level with 30 questions.']:kind==='review'?['Қайталау кестесі 1, 3, 7, 14 күн аралығына негізделген.','Повторение через 1, 3, 7 и 14 дней.','Review intervals follow 1, 3, 7 and 14 days.']:['Бүгінгі 10 тапсырма.','10 заданий на сегодня.','Today’s 10 questions.'];
+ let items=kind==='review'?reviewItems():null;
+ return '<div class="box"><h2>'+L(kind)+'</h2><p class="sub">'+desc[lang]+'</p>'+(items?'<p>'+L('due')+' · '+items.length+'</p>':'')+'<button class="primary" id="extraStart" '+(items&&!items.length?'disabled':'')+'>'+L('begin')+'</button></div>';
+}
+function bindSession(kind){
+ if($('extraStart'))$('extraStart').onclick=()=>{let items=kind==='diagnostic'?diagnosticItems():kind==='review'?reviewItems():challengeItems();if(items.length)startExtra(kind,items)};
+ if($('extraReset'))$('extraReset').onclick=()=>{delete extraResults[kind];render()};
+ if($('extraNext'))$('extraNext').onclick=()=>{let s=activeExtra[kind];if(s.index===s.items.length-1)finishExtra(kind);else{s.index++;render()}};
+ if($('extraFinish'))$('extraFinish').onclick=()=>{if(window.confirm(L('confirmFinish')))finishExtra(kind)};
+ document.querySelectorAll('[data-extra-pick]').forEach(b=>b.onclick=()=>{let s=activeExtra[kind],it=s.items[s.index],v=+b.dataset.extraPick;if(it.kind==='multi'){let p=Array.isArray(s.picks[s.index])?s.picks[s.index].slice():[];p=p.includes(v)?p.filter(x=>x!==v):p.length<2?[...p,v]:p;s.picks[s.index]=p}else s.picks[s.index]=v;render()});
+ document.querySelectorAll('.extraMatch').forEach(el=>el.onchange=()=>{let s=activeExtra[kind],p=s.picks[s.index]||[null,null];p[+el.dataset.row]=el.value===''?null:+el.value;s.picks[s.index]=p;let ready=p.every(x=>x!==null)&&p[0]!==p[1];$('extraNext').disabled=!ready});
+}
+
+const literacy=[
+['Дүкенде 3 дәптер 900 ₸ тұрады. 7 дәптер қанша тұрады?','2100 ₸','1800 ₸|2700 ₸|300 ₸','900/3=300 ₸, 7·300=2100 ₸.'],
+['800 ₸ тауарға 25% жеңілдік жасалды. Бағасы?','600 ₸','650 ₸|700 ₸|200 ₸','800·0,75=600 ₸.'],
+['Автобус 120 км жолды 2 сағатта өтті. Орташа жылдамдығы?','60 км/сағ','40 км/сағ|120 км/сағ|240 км/сағ','v=120/2=60 км/сағ.'],
+['Карта масштабы 1:200 000. Картадағы 3 см нақты қанша?','6 км','3 км|60 км|0,6 км','1 см=2 км, 3 см=6 км.'],
+['Қоймада 40 қаптың 15-і сатылды. Қанша қалды?','25','15|55|20','40−15=25.'],
+['Тіктөртбұрыштың қабырғалары 8 м және 5 м. Ауданы?','40 м²','26 м²|13 м²|80 м²','S=8·5=40 м².'],
+['Үш күнде 12, 15, 18 кітап оқылды. Орташа саны?','15','12|18|45','(12+15+18)/3=15.'],
+['Бір шүмек ыдысты 6 сағатта толтырады. Сол қарқынмен жартысын қанша уақытта толтырады?','3 сағ','6 сағ|12 сағ|2 сағ','Уақыт көлемге тура пропорционал.'],
+['Екі санның қатынасы 2:3, қосындысы 35. Бірінші сан?','14','21|7|15','Бір үлес 35/5=7, бірінші сан 2·7=14.'],
+['Айлық шығын 50 000 ₸, оның 30%-ы азық-түлік. Қанша теңге?','15 000 ₸','10 000 ₸|20 000 ₸|35 000 ₸','50 000·0,3=15 000 ₸.']
+];
+const passages=[
+['Мектеп кітапханасы кешке дейін ашық бола бастады. Алғашқы айда келушілер саны артты. Кітапханашы өзгерісті сабақтан кейін бос уақыт табатын оқушылардың көбеюімен түсіндірді.',[
+['Мәтіннің негізгі ойы?','Кітапханаға келу мүмкіндігі артты','Кітапхана жабылды|Кітаптар сатылды|Сабақ тоқтатылды'],
+['Келушілер саны қашан артты?','Алғашқы айда','Бір жылдан кейін|Таңертең ғана|Мәтінде жоқ'],
+['Кітапханашы өсімді немен байланыстырды?','Сабақтан кейінгі уақытпен','Бағаның өсуімен|Жаңа ғимаратпен|Емтиханның тоқтауымен'],
+['Мәтіннен қандай қорытынды жасауға болады?','Жұмыс уақытын ұзарту қолжетімділікті арттырды','Барлық оқушы күнде келді|Кітаптар саны екі есе өсті|Кітапхана ақылы болды'],
+['«Алғашқы айда» тіркесі нені білдіреді?','Уақытты','Орынды|Себепті|Бағаны']]],
+['Қалада шағын саябақ ашылды. Онда жергілікті климатқа төзімді ағаштар отырғызылды. Жазда саябақтың көлеңкелі жолдары тұрғындарға демалыс орны болды. Ағаштарды суару үшін жаңбыр суын жинайтын жүйе орнатылды.',[
+['Саябақта қандай ағаштар отырғызылды?','Жергілікті климатқа төзімді','Тек тропикалық|Тек жеміс беретін|Жасанды'],
+['Суару үшін не жиналды?','Жаңбыр суы','Теңіз суы|Ауызсу ғана|Мұз'],
+['Көлеңкелі жолдар қай кезде пайдалы болды?','Жазда','Қыста ғана|Көктемде ғана|Мәтінде жоқ'],
+['Жаңбыр суын жинаудың ықтимал пайдасы?','Суару суын үнемдеу','Ағаштарды кептіру|Жауынды тоқтату|Жолды жабу'],
+['Мәтінге лайық тақырып?','Қалалық саябақ','Теңіз саяхаты|Ауыл шаруашылығының тарихы|Қысқы спорт']]]
+];
+function simpleItem(text,answer,wrong,solution,context=''){return {kind:context?'context':'single',text,answer,options:shuffle([answer,...wrong],newRandom(text.length+answer.length)),solution,context,points:1}}
+const contextSets={
+math:['a₁=3, d=2 арифметикалық прогрессия берілген.',[
+['a₂ мәні?','5',['4','6','7'],'a₂=3+2=5.'],['a₃ мәні?','7',['6','8','9'],'a₃=3+2·2=7.'],['a₅ мәні?','11',['9','10','13'],'a₅=3+4·2=11.'],['S₅ мәні?','35',['30','40','25'],'S₅=5(3+11)/2=35.'],['a₁₀ мәні?','21',['19','20','23'],'a₁₀=3+9·2=21.']]],
+physics:['Дене тыныштықтан 2 м/с² тұрақты үдеумен 5 с қозғалады. Массасы 3 кг.',[
+['5 с соңындағы жылдамдық?','10 м/с',['7 м/с','5 м/с','20 м/с'],'v=at=2·5=10 м/с.'],['Жүрген жолы?','25 м',['50 м','10 м','15 м'],'s=at²/2=2·25/2=25 м.'],['Қорытқы күш?','6 Н',['5 Н','10 Н','15 Н'],'F=ma=3·2=6 Н.'],['Соңғы кинетикалық энергия?','150 Дж',['30 Дж','300 Дж','75 Дж'],'E=3·10²/2=150 Дж.'],['Орташа жылдамдық?','5 м/с',['10 м/с','2 м/с','25 м/с'],'vорт=s/t=25/5=5 м/с.']]],
+chemistry:['200 г 10% тұз ерітіндісіне 50 г таза су қосылды. Тұз жоғалмайды.',[
+['Бастапқы тұз массасы?','20 г',['10 г','25 г','200 г'],'200·0,1=20 г.'],['Бастапқы су массасы?','180 г',['190 г','200 г','20 г'],'200−20=180 г.'],['Жаңа ерітінді массасы?','250 г',['200 г','220 г','300 г'],'200+50=250 г.'],['Жаңа су массасы?','230 г',['180 г','250 г','200 г'],'180+50=230 г.'],['Жаңа тұз үлесі?','8%',['10%','12,5%','5%'],'20/250·100%=8%.']]],
+biology:['Толық доминанттылықта Aa×Aa будандастыруынан 100 ұрпақ алынды деп есептейік. Күтілетін қатынас 1AA:2Aa:1aa.',[
+['AA күтілетін саны?','25',['50','75','100'],'100·1/4=25.'],['Aa күтілетін саны?','50',['25','75','100'],'100·2/4=50.'],['aa күтілетін саны?','25',['50','75','0'],'100·1/4=25.'],['Доминантты фенотиптің күтілетін саны?','75',['25','50','100'],'AA және Aa: 25+50=75.'],['Рецессивті фенотип ықтималдығы?','25%',['50%','75%','100%'],'aa үлесі 1/4=25%.']]],
+geography:['Аймақта 200 000 адам тұрады, аумағы 4 000 км². Қала халқы 60%. Бір жылда 3 000 адам туып, 2 000 адам қайтыс болды. Көші-қон есептелмейді.',[
+['Халық тығыздығы?','50 адам/км²',['20 адам/км²','500 адам/км²','80 адам/км²'],'200000/4000=50.'],['Қала халқы?','120 000',['80 000','100 000','60 000'],'200000·0,6=120000.'],['Ауыл халқы?','80 000',['120 000','60 000','40 000'],'200000−120000=80000.'],['Табиғи өсім?','1 000',['5 000','2 000','−1 000'],'3000−2000=1000.'],['Жыл соңындағы халық саны?','201 000',['199 000','205 000','200 000'],'200000+1000=201000.']]]
+};
+function pairItems(pool,kind,rand){let picked=shuffle(pool,rand),a=picked[0],b=picked.find(q=>q.text!==a.text&&q.answer!==a.answer)||picked[1];
+ if(kind==='match'){let options=[a.answer,b.answer,...a.options.filter(o=>o!==a.answer&&o!==b.answer),...b.options.filter(o=>o!==a.answer&&o!==b.answer)];options=[...new Set(options)].slice(0,4);options=shuffle(options,rand);return {kind,text:L('match'),prompts:[mathText(a),mathText(b)],options,answers:[options.indexOf(a.answer),options.indexOf(b.answer)],points:2,solution:a.answer+'; '+b.answer}}
+ let pairs=[[a,true,a.answer],[b,true,b.answer],...[...a.options.filter(o=>o!==a.answer).slice(0,2).map(o=>[a,false,o]),[b,false,b.options.find(o=>o!==b.answer)]]];
+ pairs=shuffle(pairs,rand);return {kind,text:L('chooseTwo'),options:pairs.map(([q,ok,o])=>mathText(q)+' → '+o),answers:pairs.map((p,i)=>p[1]?i:-1).filter(i=>i>=0),points:2,solution:pairs.filter(p=>p[1]).map(([q,ok,o])=>mathText(q)+' → '+o).join(' · ')}
+}
+function fullItems(pair){let rand=random(Date.now()>>>0),out=[];
+ out.push(...literacy.map(([t,a,w,s])=>simpleItem(t,a,w.split('|'),s)));
+ passages.forEach(([p,qs])=>out.push(...qs.map(([t,a,w])=>simpleItem(t,a,w.split('|'),p,p))));
+ let hist=banks.history.filter(q=>q.quality||q.id<0);hist=[...banks.history.filter(q=>q.quality),...banks.history.filter(q=>!q.quality&&q.text!=='Оқиғалардың қайсысы ең ерте болды?'&&q.text!=='Оқиғалардың қайсысы ең кейін болды?')];
+ out.push(...shuffle(hist,rand).slice(0,20).map(q=>singleItem(q)));
+ pair.forEach(id=>{let pool=banks[id],curated=pool.filter(q=>q.quality),rest=shuffle(pool.filter(q=>!q.quality),rand),unique=new Set(),ordered=[];
+ [...shuffle(curated,rand),...rest].forEach(q=>{if(!unique.has(q.text)){unique.add(q.text);ordered.push(q)}});
+ out.push(...ordered.slice(0,25).map(q=>singleItem(q)));
+ let [p,qs]=contextSets[id];out.push(...qs.map(([t,a,w,s])=>simpleItem(t,a,w,s,p)));
+ for(let i=0;i<5;i++)out.push(pairItems(ordered.slice(i*2,i*2+12),'match',rand));
+ for(let i=0;i<5;i++)out.push(pairItems(ordered.slice(i*2,i*2+12),'multi',rand));
+ });
+ return out;
+}
+const pairs=[['math','physics'],['math','geography'],['biology','chemistry'],['biology','geography'],['chemistry','physics']];
+function fullView(){if(activeExtra.full||extraResults.full)return sessionView('full');return '<div class="box"><h2>'+L('full')+'</h2><p class="sub">'+L('simulation')+'</p><p>120 · 140 · 240 min</p><p class="sub">'+L('profilePair')+' · <a href="https://testcenter.kz/?page_id=23360" target="_blank" rel="noopener">ҰТО ↗</a></p><select class="field" id="pairSelect">'+pairs.map((p,i)=>'<option value="'+i+'">'+p.map(id=>subjectName(subjects.find(s=>s.id===id))).join(' + ')+'</option>').join('')+'</select><div class="actions" style="margin-top:14px"><button class="primary" id="fullStart">'+L('begin')+'</button></div></div>'}
+function bindFull(){if($('fullStart'))$('fullStart').onclick=()=>startExtra('full',fullItems(pairs[+$('pairSelect').value]),240);else bindSession('full')}
+function updateExtraTimer(){Object.entries(activeExtra).forEach(([k,s])=>{if(!s.end)return;let sec=Math.max(0,Math.ceil((s.end-Date.now())/1000));if(!sec){finishExtra(k);return}let el=$('extraTimer');if(el&&view===k)el.textContent=String(Math.floor(sec/3600)).padStart(2,'0')+':'+String(Math.floor(sec/60)%60).padStart(2,'0')+':'+String(sec%60).padStart(2,'0')})}
+setInterval(updateExtraTimer,1000);
+
+let diagramValues=[5,4],qualityOnly=false;
+function weeklyReport(parent=false){
+ let days=Array.from({length:7},(_,i)=>afterDays(i-6)),rows=days.map(d=>{let a=extraState.events.filter(e=>e.day===d);return {day:d,n:a.length,right:a.filter(x=>x.ok).length}}),max=Math.max(1,...rows.map(r=>r.n)),total=rows.reduce((a,r)=>a+r.n,0),right=rows.reduce((a,r)=>a+r.right,0);
+ let bySubject=subjects.map(s=>{let e=extraState.events.filter(x=>days.includes(x.day)&&x.subject===s.id);return {s,n:e.length,right:e.filter(x=>x.ok).length}});
+ return '<div class="box"><h2>'+L(parent?'parent':'weekly')+'</h2><p class="sub">'+L('local')+'</p><div class="stats"><div class="stat"><b>'+total+'</b><span class="sub">'+L('attempts')+'</span></div><div class="stat"><b>'+(total?Math.round(100*right/total)+'%':'—')+'</b><span class="sub">'+L('accuracy')+'</span></div></div><div class="week-chart">'+rows.map(r=>'<div class="week-col"><b>'+r.n+'</b><div class="week-track"><div style="height:'+100*r.n/max+'%"></div></div><span>'+r.day.slice(5)+'</span></div>').join('')+'</div>'+(total?'':'<p class="sub">'+L('noHistory')+'</p>')+'<table class="ex-table"><thead><tr><th>'+L('subjects')+'</th><th>'+L('attempts')+'</th><th>'+L('accuracy')+'</th></tr></thead><tbody>'+bySubject.map(r=>'<tr><td>'+subjectName(r.s)+'</td><td>'+r.n+'</td><td>'+(r.n?Math.round(100*r.right/r.n)+'%':'—')+'</td></tr>').join('')+'</tbody></table>'+(parent?'<button class="soft no-print" id="printReport" style="margin-top:14px">'+L('report')+'</button>':'')+'</div>';
+}
+const diagramNames={physics:['Қозғалыс','Движение','Motion'],math:['Тіктөртбұрыш','Прямоугольник','Rectangle'],chemistry:['Ерітінді','Раствор','Solution'],biology:['Мендель торы','Решётка Менделя','Punnett square'],history:['Уақыт сызығы','Линия времени','Timeline'],geography:['Карта масштабы','Масштаб карты','Map scale']};
+function diagramStage(){
+ let a=diagramValues[0],b=diagramValues[1],svg='';
+ if(diagramSubject==='physics'){
+ let v=a,t=b,s=v*t,x=40+Math.min(320,s*3);
+ svg='<path d="M25 160H415" stroke="#7663c9" stroke-width="3"/><rect x="'+(x-25)+'" y="123" width="50" height="26" rx="6" fill="#6045d5"/><circle cx="'+(x-13)+'" cy="151" r="6" fill="#322379"/><circle cx="'+(x+13)+'" cy="151" r="6" fill="#322379"/><path d="M40 180H'+x+'" stroke="#6045d5" stroke-width="4"/><text x="30" y="35" fill="#332575" font-size="20">s = vt = '+s+' m</text>';
+ }else if(diagramSubject==='math'){
+ let w=40+a*15,h=30+b*12;svg='<rect x="45" y="35" width="'+w+'" height="'+h+'" rx="4" fill="#c6baff" stroke="#6045d5" stroke-width="3"/><text x="45" y="20" fill="#332575" font-size="17">a='+a+', b='+b+'</text><text x="45" y="210" fill="#332575" font-size="19">S='+a*b+' · P='+2*(a+b)+'</text>';
+ }else if(diagramSubject==='chemistry'){
+ let w=Math.min(200,Math.max(5,a)),h=130;svg='<path d="M100 25V175H'+(100+w)+'V25" stroke="#6045d5" stroke-width="3" fill="none"/><rect x="102" y="65" width="'+Math.max(1,w-4)+'" height="108" fill="#a899ff"/><text x="25" y="208" font-size="18" fill="#332575">w = '+a+'%</text>';
+ }else if(diagramSubject==='biology'){
+ svg='<text x="25" y="24" fill="#332575" font-size="17">Aa × Aa</text>'+['A','a'].map((v,i)=>'<text x="'+(155+i*85)+'" y="49" font-size="20" fill="#332575">'+v+'</text><text x="100" y="'+(95+i*65)+'" font-size="20" fill="#332575">'+v+'</text>').join('')+['AA','Aa','Aa','aa'].map((v,i)=>'<rect x="'+(130+i%2*85)+'" y="'+(55+Math.floor(i/2)*65)+'" width="82" height="62" fill="'+(v==='aa'?'#ffcfa1':'#c6baff')+'" stroke="#6045d5"/><text x="'+(155+i%2*85)+'" y="'+(95+Math.floor(i/2)*65)+'" font-size="20" fill="#332575">'+v+'</text>').join('');
+ }else if(diagramSubject==='history'){
+ let ev=dates.filter(x=>x[0]>=1700&&x[0]<=1997),i=Math.min(ev.length-1,a-1),d=ev[i];svg='<path d="M25 110H415" stroke="#6045d5" stroke-width="4"/>'+ev.map((x,j)=>'<circle cx="'+(30+380*j/(ev.length-1))+'" cy="110" r="'+(i===j?9:4)+'" fill="'+(i===j?'#e58a3b':'#6045d5')+'"/>').join('')+'<text x="25" y="55" font-size="22" fill="#332575">'+d[0]+'</text><text x="25" y="160" font-size="14" fill="#332575">'+esc(d[1])+'</text>';
+ }else{
+ let width=Math.min(350,20+a*15);svg='<rect x="35" y="35" width="350" height="115" rx="10" fill="#ded7ff"/><path d="M40 120H'+(40+width)+'" stroke="#6045d5" stroke-width="8"/><text x="35" y="24" font-size="17" fill="#332575">1 : '+b*100000+'</text><text x="35" y="185" font-size="19" fill="#332575">'+a+' cm = '+a*b+' km</text>';
+ }
+ return '<svg viewBox="0 0 440 220" role="img" aria-label="Interactive diagram">'+svg+'</svg>';
+}
+function diagramView(){
+ let id=diagramSubject,labels2={physics:['v','t'],math:['a','b'],chemistry:['w (%)','—'],biology:['Aa × Aa','—'],history:['Жыл','—'],geography:['см','масштаб ×100 000']}[id];
+ let max=id==='chemistry'?90:id==='history'?dates.filter(x=>x[0]>=1700&&x[0]<=1997).length:12;
+ diagramValues[0]=Math.max(1,Math.min(max,diagramValues[0]));
+ return '<div class="box"><h2>'+L('diagrams')+'</h2><div class="toolbar"><select class="field" id="diagramSelect">'+subjects.map(s=>'<option value="'+s.id+'" '+(s.id===id?'selected':'')+'>'+diagramNames[s.id][lang]+'</option>').join('')+'</select></div><div class="diagram-stage" id="diagramStage">'+diagramStage()+'</div><div class="diagram-controls">'+[0,1].map(i=>'<label class="'+(i===1&&['chemistry','biology','history'].includes(id)||id==='biology'?'hidden':'')+'">'+labels2[i]+' · <span id="dv'+i+'">'+diagramValues[i]+'</span><input type="range" min="1" max="'+(i===0?max:10)+'" value="'+diagramValues[i]+'" data-dv="'+i+'"></label>').join('')+'</div><p class="sub">'+(id==='chemistry'?'w=mзат/mерітінді·100%':id==='biology'?'Aa×Aa → 1AA:2Aa:1aa':id==='history'?'':id==='geography'?'D = d · n':id==='math'?'S=ab; P=2(a+b)':'s=vt')+'</p></div>';
+}
+const originalPracticeList=practiceList;
+practiceList=function(){let list=originalPracticeList();if(view==='practice'){if(qualityOnly)list=list.filter(q=>q.quality);else list=list.slice().sort((a,b)=>Number(!!b.quality)-Number(!!a.quality))}return list};
+render=function(){
+ if(!extraViews.has(view)){
+  originalRender();
+  if(view==='practice'){let toolbar=$('query')&&$('query').parentElement;if(toolbar){let label=document.createElement('label');label.className='sub';label.innerHTML='<input type="checkbox" id="qualityOnly" '+(qualityOnly?'checked':'')+'> '+L('quality');toolbar.appendChild(label);$('qualityOnly').onchange=e=>{qualityOnly=e.target.checked;page=0;render()}}}
+  return;
+ }
+ nav();$('screen').innerHTML=view==='weekly'?weeklyReport():view==='parent'?weeklyReport(true):view==='diagrams'?diagramView():view==='full'?fullView():sessionView(view);
+ if(view==='weekly'||view==='parent'){if($('printReport'))$('printReport').onclick=()=>window.print();return}
+ if(view==='diagrams'){
+  $('diagramSelect').onchange=e=>{diagramSubject=e.target.value;diagramValues=[3,4];render()};
+  document.querySelectorAll('[data-dv]').forEach(el=>el.oninput=()=>{let i=+el.dataset.dv;diagramValues[i]=+el.value;$('dv'+i).textContent=el.value;$('diagramStage').innerHTML=diagramStage()});return
+ }
+ if(view==='full')bindFull();else bindSession(view);
+ updateExtraTimer();
+};
+document.addEventListener('click',e=>{let b=e.target.closest('[data-diagram]');if(b){diagramSubject=b.dataset.diagram;diagramValues=[3,4];navigate('diagrams')}});
+let themeButton=document.createElement('button');themeButton.className='soft';themeButton.id='themeButton';
+$('profileButton').parentElement.appendChild(themeButton);
+function theme(){document.body.classList.toggle('dark',extraState.dark);themeButton.textContent=L(extraState.dark?'light':'dark')}
+themeButton.onclick=()=>{extraState.dark=!extraState.dark;saveExtra();theme()};
+const previousNav=nav;nav=function(){previousNav();theme()};theme();
+
+</script>
+</body></html>
+
+
